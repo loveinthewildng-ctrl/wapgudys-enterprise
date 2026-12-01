@@ -2,14 +2,18 @@
 
 Independent official website for Wapgudys Enterprise. This repository is separate from the Alekz portfolio repository.
 
-## Deploy on Netlify
+## Deploy on Vercel
 
-The site is a static website. Netlify configuration is provided in `netlify.toml`.
+This is a static website served from the repository root.
 
+- Framework preset: Other
 - Build command: leave blank
-- Publish directory: `.`
+- Output directory: leave blank (or use the repository root if Vercel requests one)
+- Install command: leave blank
 
-Every commit to the connected production branch should trigger a Netlify deployment. The site uses Three.js from a public CDN for its animated hero sculpture and Google Fonts for typography.
+Connect this repository to a dedicated Vercel project. New commits to the production branch will trigger deployments automatically.
+
+The site uses Three.js from a public CDN for its animated hero sculpture and Google Fonts for typography.
 
 ## Local preview
 
