@@ -9,6 +9,10 @@
       "destination": "/"
     },
     {
+      "source": "/businesses/wholesale-distribution/:slug",
+      "destination": "/"
+    },
+    {
       "source": "/businesses/:slug",
       "destination": "/"
     },
