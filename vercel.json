@@ -1,5 +1,16 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/" }
+    { "source": "/about", "destination": "/" },
+    { "source": "/businesses", "destination": "/" },
+    { "source": "/businesses/:slug", "destination": "/" },
+    { "source": "/products", "destination": "/" },
+    { "source": "/services", "destination": "/" },
+    { "source": "/learning", "destination": "/" },
+    { "source": "/partnerships", "destination": "/" },
+    { "source": "/opportunities", "destination": "/" },
+    { "source": "/insights", "destination": "/" },
+    { "source": "/responsibility", "destination": "/" },
+    { "source": "/contact", "destination": "/" },
+    { "source": "/legal", "destination": "/" }
   ]
 }
