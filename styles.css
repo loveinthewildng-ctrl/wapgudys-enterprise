@@ -140,3 +140,5 @@
 .wholesale-detail-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 @media(max-width:850px){.wholesale-overview,.wholesale-detail-hero{grid-template-columns:1fr;gap:24px}.wholesale-detail-image{height:330px}.wholesale-steps{grid-template-columns:1fr}}
 @media(max-width:600px){.wholesale-overview{padding:60px 0 28px}.wholesale-grid{grid-template-columns:1fr}.wholesale-cover{height:225px}.wholesale-card-body{padding:20px}.wholesale-card-body p{min-height:0}.wholesale-process{padding:60px 0 15px;margin-top:60px}.wholesale-detail-image{height:250px}.wholesale-detail-actions{flex-direction:column;align-items:stretch}.wholesale-detail-actions .btn{text-align:center}}
+
+.relationship-section{margin-top:105px;padding-top:78px;border-top:1px solid var(--line)}.relationship-section .section-head{margin-bottom:38px}.relationship-section .content-card{min-height:155px}.relationship-section .content-card h3{overflow-wrap:anywhere}@media(max-width:760px){.relationship-section{margin-top:70px;padding-top:55px}.relationship-section .section-head{display:block}.relationship-section .section-head p{margin-top:16px}}
