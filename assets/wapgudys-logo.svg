@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="100" viewBox="0 0 460 100" role="img" aria-labelledby="title desc">
+<title id="title">Wapgudys Enterprise</title><desc id="desc">Wapgudys Enterprise gold monogram and wordmark.</desc>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5d2a9"/><stop offset="1" stop-color="#a98b5c"/></linearGradient></defs>
+<rect x="5" y="7" width="84" height="84" rx="17" fill="none" stroke="url(#gold)" stroke-width="2"/>
+<path d="M22 31 L34 69 L47 43 L60 69 L73 31" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M47 43 L47 24" fill="none" stroke="#e5d2a9" stroke-width="2" opacity=".8"/>
+<text x="111" y="51" fill="#f3f0e7" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="700" letter-spacing="4">WAPGUDYS</text>
+<path d="M113 65 H425" stroke="#a98b5c" stroke-width="1" opacity=".8"/>
+<text x="114" y="83" fill="#c4b18d" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="500" letter-spacing="7">ENTERPRISE</text>
+</svg>
