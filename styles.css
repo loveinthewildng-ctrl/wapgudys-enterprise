@@ -199,3 +199,16 @@
 
 
 .form-note{margin:0;color:#6e7268;font-size:11px;line-height:1.65;text-transform:none;letter-spacing:0}
+
+
+/* Header switches to a touch-friendly drawer before desktop navigation becomes cramped */
+@media(max-width:980px){
+  .header-inner{height:76px;gap:18px}
+  .brand{min-width:0;flex:0 0 auto}
+  .brand-logo{width:190px;max-height:50px}
+  .main-nav{display:none}
+  .header-cta{display:none}
+  .menu-toggle{display:block;margin-left:auto;min-width:76px;cursor:pointer}
+  .mobile-drawer{position:fixed;inset:76px 0 0;z-index:49;background:#10110f;padding:24px 28px 48px;overflow:auto}
+  .mobile-drawer.open{display:block}
+}
