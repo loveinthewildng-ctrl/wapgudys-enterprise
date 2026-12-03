@@ -212,3 +212,5 @@
   .mobile-drawer{position:fixed;inset:76px 0 0;z-index:49;background:#10110f;padding:24px 28px 48px;overflow:auto}
   .mobile-drawer.open{display:block}
 }
+
+@media(max-width:980px){.mobile-drawer>a,.mobile-drawer summary{display:block;padding:16px 0;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--paper)}.mobile-drawer details a{display:block;padding:11px 14px;color:var(--muted);font-size:12px}}
