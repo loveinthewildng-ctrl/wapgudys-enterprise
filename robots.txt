@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wapgudys-enterprise.vercel.app/sitemap.xml
