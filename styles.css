@@ -248,3 +248,35 @@
 @media(max-width:850px){.hero-slider{min-height:490px}.hero-slide{min-height:410px}.cac-frame{height:315px}.legal-cac{grid-template-columns:1fr}.legal-cac-frame{height:430px}}
 @media(max-width:600px){.hero-slider{min-height:455px;padding:13px}.hero-slide{min-height:380px}.cac-frame{height:285px}.hero-slider-link{right:14px;top:49px;font-size:7px}.hero-slide-top{font-size:7px}.partner-slide-grid img{max-height:95px}.legal-cac{padding:19px;margin-bottom:40px}.legal-cac-frame{height:350px}}
 @media(prefers-reduced-motion:reduce){.hero-slide.is-active{animation:none}}
+
+/* BRIGHT CORPORATE LUXURY REDESIGN — presentation layer only */
+:root{--ink:#f7f8f5;--ink2:#fff;--panel:#fff;--paper:#202b25;--muted:#65736b;--muted2:#849087;--accent:#a77a38;--line:#dce4dc}
+html,body{background:#f7f8f5;color:#202b25}
+.site-header{background:rgba(255,255,255,.96);border-bottom:1px solid #e3e9e3;box-shadow:0 6px 25px #203b2510}
+.main-nav>a,.nav-group>button{color:#34463b}.main-nav>a:hover,.nav-group>button:hover,.main-nav a.active{color:#9a6e2e}
+.header-cta{border-color:#a77a38;color:#805b27}.header-cta:hover{background:#a77a38;color:#fff}
+.menu-toggle{color:#26372c;border-color:#dce4dc}
+.dropdown{background:#fff;border-color:#dce4dc;box-shadow:0 18px 45px #203b2518}.dropdown a{color:#405347;border-color:#edf1ed}.dropdown a:hover{background:#f5f8f4;color:#8a642e}
+.eyebrow{color:#8e672f}.eyebrow:before{background:#b48b50}h1,h2,h3,h4{color:#202d25}
+.hero{background:radial-gradient(ellipse at 80% 28%,#e7efe5 0,transparent 45%)}.hero h1 em,.large-statement em{color:#9a743d}.hero-copy>p,p{color:#65736b}
+.btn{color:#33473a;border-color:#c5d0c6}.btn.primary{background:#315b43;border-color:#315b43;color:#fff}.btn:hover{border-color:#a77a38}
+.hero-slider{background:linear-gradient(145deg,#fff,#edf3ed 76%);border:1px solid #d9e4d9;box-shadow:0 24px 65px #29463218}.hero-slider:before{background:radial-gradient(ellipse at 80% 0%,#c5a36b22,transparent 55%)}
+.hero-slide-top{color:#8e672f}.hero-slide-caption{color:#26372d}.hero-slide-caption span{color:#66756a}.hero-slider-controls>button{border-color:#cbd7cc;background:#fff;color:#33483a}.hero-slider-dots button{background:#c2cec3}.hero-slider-dots button.is-active{background:#a77a38}.hero-slider-link{color:#805b27}
+.marquee{color:#465a4b;border-color:#dce4dc;background:#fff}.marquee b{color:#a77a38}.section{border-top-color:#e2e9e2}
+.stats,.stat{border-color:#dce4dc}.stat strong{color:#315b43}.stat span{color:#78877c}
+.division-card{background:#fff;border-color:#dce4dc}.division-card:before{background:linear-gradient(0deg,#14251beF 0%,#14251b66 60%,#14251b05 100%)}.division-card .card-no{color:#e2bd7f}.division-card p{color:#e2e9e2}
+.service-list,.service-row{border-color:#dce4dc}.service-row .no{color:#a77a38}
+.feature-band{background:#fff;border-color:#dce4dc;box-shadow:0 18px 55px #24442d0b}.feature-copy p{color:#65736b}.tag{border-color:#dce4dc;color:#536458;background:#f8faf7}
+.product-card{background:#fff;border-color:#dce4dc;box-shadow:0 12px 35px #24442d08}.product-card .product-image{background:#edf2ed}.product-card img{opacity:1}.product-card small{color:#987039}.product-card p{color:#65736b}
+.notice{border-left-color:#a77a38;background:#f0f5ef;color:#526256}.text-link{color:#8b642c}
+.step,.content-card,.relationship-card{border-color:#dce4dc;background:#fff;box-shadow:0 8px 28px #25452f08}.content-card h3,.relationship-card h3{color:#26372d}
+.page-hero{background:linear-gradient(115deg,#eaf1e9,#f7f8f5 62%,#f2eadc);border-bottom:1px solid #e0e8df}.page-hero h1{color:#20372a}.page-hero p{color:#647368}.page-content{background:#f7f8f5}.copy,.copy p{color:#65736b}
+.legal-cac{background:linear-gradient(145deg,#fff,#edf3ed);border-color:#dce4dc}.legal-cac-copy h2,.legal-cac-copy strong{color:#20372a}.legal-cac-copy p{color:#65736b}.legal-cac-frame{border-color:#dce4dc;box-shadow:0 12px 36px #203b2512}
+.contact-panel{background:#eaf1e9;color:#20372a}.contact-panel h2,.contact-details a,.contact-details span{color:#20372a}.contact-panel p{color:#65736b}
+input,select,textarea,.contact-form input,.contact-form select,.contact-form textarea{background:#fff;color:#26372d;border-color:#d4ded5}
+.content-list li{color:#46594c;border-color:#dce4dc}
+footer,.site-footer{background:#20372a!important;color:#f4f6f1}footer p,footer a,.site-footer p,.site-footer a{color:#d0dbd1}footer .social-links,.site-footer .social-links{border-color:#48604e}
+.mobile-drawer{background:#fff!important}.mobile-drawer>a,.mobile-drawer summary{color:#34463b!important;border-color:#e3e9e3!important}
+.relationship-grid .relationship-card{background:#fff}.relationship-cover{background:#edf2ed}.service-category-visual{border-color:#dce4dc}.service-row-cover{border-color:#dce4dc}
+@media(max-width:980px){.main-nav{background:#fff}.main-nav>a,.nav-group>button{color:#34463b}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
