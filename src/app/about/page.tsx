@@ -1,0 +1,13 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { company, divisions } from "@/data/site";
+import { SectionHeading } from "@/components/section-heading";
+export const metadata: Metadata = { title: "About" };
+export default function AboutPage() {
+  return <><section className="page-hero"><div className="shell"><span className="eyebrow">About Wapgudys Enterprise</span><h1>Commerce, creativity<br /><em>and possibility.</em></h1><p>{company.description}</p></div></section>
+    <section className="section-pad"><div className="shell story-grid"><div><span className="eyebrow">Our perspective</span><h2>Business should<br /><em>create connections.</em></h2></div><div className="story-copy"><p className="intro-lead">Wapgudys Enterprise is a Nigerian-owned commercial enterprise based in the Federal Capital Territory.</p><p>Our activities span digital services, general merchandise, online retail and e-commerce, digital products and AI training, and wholesale and distribution. We bring these areas together under one enterprise, creating room to serve individuals, businesses and commercial partners across different needs.</p><p>We aim to make useful products, services and opportunities easier to access through clear communication, thoughtful execution and dependable customer engagement.</p></div></div></section>
+    <section className="section-pad muted-section"><div className="shell"><SectionHeading eyebrow="How we work" title="Grounded in practical value." text="Our approach is guided by principles that shape how we serve customers, collaborate with partners and develop new opportunities."/><div className="principle-grid"><article><span>01</span><h3>Reliability</h3><p>Clear communication, realistic commitments and responsible follow-through.</p></article><article><span>02</span><h3>Innovation</h3><p>Open to useful ideas, emerging tools and better ways to solve problems.</p></article><article><span>03</span><h3>Accessibility</h3><p>Making information, services and opportunities easier to understand and access.</p></article><article><span>04</span><h3>Customer focus</h3><p>Listening to needs and shaping practical responses around them.</p></article></div></div></section>
+    <section className="section-pad"><div className="shell"><SectionHeading eyebrow="Our enterprise" title="Five connected divisions."/><div className="text-division-list">{divisions.map(d=><Link key={d.slug} href={"/businesses/"+d.slug}><span>{d.number}</span><h3>{d.title}</h3><ArrowUpRight size={18}/></Link>)}</div></div></section>
+  </>;
+}
