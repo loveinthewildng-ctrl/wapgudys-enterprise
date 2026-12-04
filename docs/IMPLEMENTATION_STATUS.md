@@ -1,0 +1,42 @@
+# Wapgudys Rebuild — Implementation Status
+Last updated: 4 December 2026
+
+## Milestone 01 — Repository audit
+Status: completed.
+- Current static application, routing, deployment configuration and content structures inspected.
+- Fresh backup branch created from the current production `main` head.
+- Separate rebuild branch created.
+- Audit recorded in `docs/REBUILD_AUDIT.md`.
+
+## Milestone 02 — Application foundation and corporate frontend
+Status: frontend foundation committed; build verification pending.
+- Added Next.js 15, React 19 and TypeScript application configuration.
+- Added Tailwind CSS 4 integration and responsive premium charcoal/ivory/champagne design system.
+- Added shared header, mobile navigation, footer, section heading and business-division card components.
+- Added corporate homepage, About, business division index and dynamic division pages.
+- Added Digital Services, Learning Hub, Wholesale, Shop, Partners & Clients, Contact, Legal, Business Opportunities, News & Insights and Corporate Responsibility pages.
+- Added SEO metadata, generated sitemap and robots routes, not-found page and redirects for existing `/services`, `/learning`, `/partnerships` and `/products` links.
+- Updated Vercel framework configuration to use Next.js routing instead of the old single-page rewrite rules.
+- Migrated current company positioning, vision, mission, service areas, learning pathways, product categories, partner/client names and social channel links.
+- Retained the current brand mark and used the existing Nigerian yam, eggs and poultry image references in wholesale categories.
+- Added a GitHub Actions workflow for TypeScript and production build checks.
+
+## Validation status
+- Repository file existence and key configuration were verified through GitHub.
+- Production branch remains unchanged.
+- GitHub Actions has not yet returned a build run result; no successful production build is claimed at this stage.
+- No production deployment or live payment feature has been activated.
+
+## Remaining Milestone 02 tasks
+- Verify build and fix any framework/type errors once a preview build is available.
+- Recreate the homepage credential/partner slider with the verified CAC document asset and approved partner visuals.
+- Complete migration of detailed service packages, course descriptions and wholesale product details from the legacy app data.
+- Restore and verify legacy deep links and any remaining content routes.
+- Check mobile layouts, image loading, keyboard navigation and reduced-motion behaviour.
+
+## Next milestones
+- Milestone 03: managed database, authentication, role model and custom CMS/admin foundation.
+- Milestone 04: structured digital services and wholesale enquiry/quotation management.
+- Milestone 05: integrated LMS, student and instructor workflows.
+- Milestone 06: retail catalogue, cart, checkout, payments and order management.
+- Milestone 07: end-to-end integration, security, accessibility, performance and production migration.
