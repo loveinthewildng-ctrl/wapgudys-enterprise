@@ -7,6 +7,7 @@ import { ArrowUpRight, Menu, X, ChevronDown } from "lucide-react";
 
 const links = [
   { label: "About", href: "/about" },
+  { label: "Our Businesses", href: "/businesses" },
   { label: "Digital Services", href: "/digital-services" },
   { label: "Learning Hub", href: "/learning-hub" },
   { label: "Wholesale", href: "/wholesale" },
