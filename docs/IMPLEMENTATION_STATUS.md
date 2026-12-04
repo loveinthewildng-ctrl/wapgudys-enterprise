@@ -71,8 +71,8 @@ Status: application workflows committed; provider, database and end-to-end verif
 - Added a database-backed shop catalogue for published products with available stock; prices and quantities are sourced from the database, not client input.
 - Added shopping basket, delivery details, authenticated checkout and customer order history.
 - Added atomic PostgreSQL checkout that locks product rows, validates publication and stock, computes authoritative totals and reserves stock.
-- Added Paystack transaction initialisation and signed webhook handling. The webhook independently verifies the provider transaction and checks reference, amount and currency before confirming an order.
-- Added webhook event idempotency, failed-payment stock release, checkout-failure stock release and protected order status controls.
+- Online payment gateway initialisation and webhook processing have been disabled at the API boundary. The legacy Paystack endpoints return HTTP 410 and cannot create or confirm payments.
+- Retail checkout now offers manual bank transfer only, requires a JPG/PNG/PDF receipt upload, keeps the order pending, and exposes staff approve/reject controls. Approval is recorded in the payment ledger; rejection cancels the order and restores reserved stock.
 - Added commerce staff product creation, product publication/stock listing, order inbox and payment ledger.
 - Added manual bank transfer workflow: super-admin-configured account instructions, private receipt storage, customer submission, pending status and staff verification/rejection. Rejection releases reserved stock; approval confirms the order.
 - Paid orders cannot be cancelled through ordinary status controls. A verified provider refund workflow remains necessary before paid-order refunds can be recorded.
@@ -86,7 +86,7 @@ Status: code and operational checklist committed; live acceptance testing and pr
 - Added environment-variable and migration instructions, webhook configuration, rate-limit settings and preview acceptance test plan.
 - Production cutover checklist documents customer/staff tests, payment-provider tests, legal policy review, delivery/refund policy, backups, monitoring and accessibility/performance checks.
 - GitHub workflow is configured for TypeScript and Next.js build checks, but the latest Actions run has not yet been observed. No successful build or end-to-end test is claimed.
-- Supabase preview configuration, migration application, initial super-admin bootstrap, real product and course data, verified business bank account details, Paystack onboarding, verified email sender, delivery rates and privacy/refund policy approval are required before launch.
+- Supabase preview configuration, migration application, initial super-admin bootstrap, real product and course data, verified business bank account details, verified business bank details, verified email sender, delivery rates and privacy/refund policy approval are required before launch.
 - A draft pull request (#2) has been opened for review. GitHub reported the Vercel preview deployment was rate-limited and can be retried in 24 hours; no preview URL was generated. Production main remains unchanged; no merge or production deployment was made.
 
 ## Remaining launch gates
