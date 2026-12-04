@@ -1,3 +1,4 @@
+import "server-only";
 import {createHmac} from "node:crypto";
 import {createClient} from "@supabase/supabase-js";
 export async function allowPublicSubmission(request:Request,scope:string,maxHits:number,windowSeconds:number){
