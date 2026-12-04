@@ -1,5 +1,9 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-export const metadata: Metadata = { title: "Online Shop" };
-export default function ShopPage() { return <section className="page-hero"><div className="shell"><span className="eyebrow">Online retail & e-commerce</span><h1>Discover what’s<br/><em>coming to the shop.</em></h1><p>Our retail catalogue and secure checkout are part of the integrated Wapgudys platform rebuild. This section will open for orders once products, stock, delivery and payment settings have been configured.</p><div className="hero-actions"><Link href="/contact" className="button button-gold">Ask about a product <ArrowUpRight size={17}/></Link><span className="coming-label">Retail catalogue in development</span></div></div></section>; }
+import type {Metadata} from "next";
+import {createSupabaseServerClient} from "@/lib/supabase/server";
+import {ShopCatalogue,type ShopProduct} from "@/components/shop-catalogue";
+export const metadata:Metadata={title:"Online Shop"};
+export default async function ShopPage(){
+ const supabase=await createSupabaseServerClient();let products:ShopProduct[]=[];let configured=false;
+ if(supabase){const {data,error}=await supabase.from("retail_products").select("id,slug,name,description,price,currency,inventory_quantity,image_urls").eq("status","published").gt("inventory_quantity",0).order("created_at",{ascending:false});if(!error&&data){products=data as ShopProduct[];configured=true;}}
+ return <><section className="page-hero"><div className="shell"><span className="eyebrow">Online retail & e-commerce</span><h1>Thoughtful finds.<br/><em>Simple shopping.</em></h1><p>Browse products published by Wapgudys Enterprise. Stock and checkout availability are shown from the configured store catalogue.</p><span className="coming-label">{configured?"Store catalogue":"Retail catalogue being configured"}</span></div></section><section className="section-pad"><div className="shell"><ShopCatalogue products={products}/>{!configured&&<p className="partner-note">Online ordering will open when product records, stock and payment settings are configured. Contact us for current product enquiries.</p>}</div></section></>;
+}
