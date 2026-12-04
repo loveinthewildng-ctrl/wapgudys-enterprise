@@ -15,7 +15,7 @@ Status: frontend foundation committed; build verification pending.
 - Added shared header, mobile navigation, footer, section heading and business-division card components.
 - Added corporate homepage, About, business division index and dynamic division pages.
 - Added Digital Services, Learning Hub, Wholesale, Shop, Partners & Clients, Contact, Legal, Business Opportunities, News & Insights and Corporate Responsibility pages.
-- Added SEO metadata, generated sitemap and robots routes, not-found page and redirects for existing `/services`, `/learning`, `/partnerships` and `/products` links.
+- Added SEO metadata, generated sitemap and robots routes, not-found page and redirects for existing `/services`, `/learning` and `/partnerships` links; `/products` remains a separate category page.
 - Updated Vercel framework configuration to use Next.js routing instead of the old single-page rewrite rules.
 - Migrated current company positioning, vision, mission, service areas, learning pathways, product categories, partner/client names and social channel links.
 - Retained the current brand mark and used the existing Nigerian yam, eggs and poultry image references in wholesale categories.
@@ -24,7 +24,7 @@ Status: frontend foundation committed; build verification pending.
 ## Validation status
 - Repository file existence and key configuration were verified through GitHub.
 - Production branch remains unchanged.
-- GitHub Actions has not yet returned a build run result; no successful production build is claimed at this stage.
+- The first GitHub Actions attempt stopped at Node setup because the workflow expected a missing npm lockfile. The cache dependency was removed and a fresh validation run was queued; build status is not yet confirmed.
 - No production deployment or live payment feature has been activated.
 
 ## Remaining Milestone 02 tasks
@@ -53,17 +53,12 @@ Status: initial customer-facing forms, API routes and staff inbox views committe
 - Wholesale remains enquiry-led: no public wholesale prices, stock promises or automatic order conversion.
 - Forms require the Supabase project URL/key and applied migration to persist submissions. No live end-to-end test has been performed; public endpoint rate limiting, email notifications, status-update actions and audit logging remain to be added before production use.
 
-## Next milestones
-- Configure a dedicated Supabase preview project, apply migrations 0001 and 0002, bootstrap the first administrator and test RLS with separate customer/staff accounts.
-- Add API rate limiting, abuse monitoring, email notifications and staff status-update/audit actions to public enquiry endpoints.
-- Complete Learning Hub course authoring controls, instructor assignment UI, enrolment approval/payment gating, quizzes and certificates.
-- Milestone 06: retail catalogue, cart, checkout, payments and order management.
-- Milestone 07: end-to-end integration, security, accessibility, performance and production migration.
-
+## Milestone 05 — Integrated Learning Hub (implemented in rebuild branch)
 
 ## Milestone 05 — Integrated Learning Hub (implemented in rebuild branch)
 - Public Learning Hub now reads published course records from Supabase when configured; otherwise it clearly presents the six existing subject pathways as planned areas, not live courses.
 - Added published course detail pages with course description, outcomes, module outline and enquiry CTA. No instructor identities or course inventory are fabricated.
+- Added staff course creation, instructor assignment by verified Supabase user UUID, module and lesson authoring, and staff-approved enrolment with payment/free-course attestation and audit log.
 - Added protected student dashboard for active/completed enrolments, lesson counts and progress percentages.
 - Added protected enrolled-course room with lesson content/resources and a mark-complete interaction backed by an authenticated API route.
 - Added Learning Hub staff views for course records and recent enrolments.
@@ -97,7 +92,7 @@ Status: code and operational checklist committed; live acceptance testing and pr
 - Production main remains unchanged; no merge or production deployment was made.
 
 ## Remaining launch gates
-1. Configure preview Supabase and apply migrations 0001–0004 in order.
+1. Configure preview Supabase and apply migrations 0001–0005 in order.
 2. Set Vercel preview environment variables; set Paystack test keys and webhook, plus RATE_LIMIT_SECRET.
 3. Bootstrap super-admin and test customer/staff RLS, payment webhooks, bank transfer receipt upload and stock restoration.
 4. Enter verified business bank details and actual retail product inventory/prices.
