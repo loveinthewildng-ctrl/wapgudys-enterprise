@@ -112,3 +112,19 @@ create policy "instructors read progress for assigned courses" on public.lesson_
  public.has_role(array['instructor']::public.app_role[])
  and exists(select 1 from public.lessons l join public.course_modules m on m.id=l.module_id join public.courses c on c.id=m.course_id where l.id=lesson_id and c.instructor_id=auth.uid())
 );
+
+-- Preserve course-room access for already enrolled learners if a course is later unpublished.
+drop policy if exists "published or assigned courses visible" on public.courses;
+create policy "published assigned or enrolled courses visible" on public.courses for select using (
+ status='published'
+ or public.has_role(array['super_admin','learning_admin']::public.app_role[])
+ or (instructor_id=auth.uid() and public.has_role(array['instructor']::public.app_role[]))
+ or exists(select 1 from public.enrolments e where e.course_id=id and e.student_id=auth.uid() and e.status in ('active','completed'))
+);
+drop policy if exists "modules visible to published courses or authorised staff" on public.course_modules;
+create policy "modules visible to published enrolled or authorised users" on public.course_modules for select using (
+ exists(select 1 from public.courses c where c.id=course_id and c.status='published')
+ or public.has_role(array['super_admin','learning_admin']::public.app_role[])
+ or exists(select 1 from public.courses c where c.id=course_id and c.instructor_id=auth.uid() and public.has_role(array['instructor']::public.app_role[]))
+ or exists(select 1 from public.enrolments e where e.course_id=course_id and e.student_id=auth.uid() and e.status in ('active','completed'))
+);
