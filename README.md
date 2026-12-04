@@ -30,7 +30,7 @@ The rebuild branch includes a Supabase schema and authentication/admin foundatio
 
 
 ## Integrated platform modules
-The rebuild branch now includes the corporate website, public enquiry and wholesale quotation flows, account/auth foundation, Learning Hub course catalogue and staff authoring tools, student progress, retail catalogue, authenticated checkout, Paystack verification, manual bank transfer receipt review and commerce administration.
+The rebuild branch now includes the corporate website, public enquiry and wholesale quotation flows, account/auth foundation, Learning Hub course catalogue and staff authoring tools, student progress, retail catalogue, authenticated manual bank transfer checkout, staff payment confirmation and commerce administration.
 
 ### Preview setup
 - Follow [Supabase setup](supabase/README.md) and apply database migrations 0001–0005 in order.
@@ -39,7 +39,7 @@ The rebuild branch now includes the corporate website, public enquiry and wholes
 - Production main remains unchanged until owner acceptance and a separately reviewed pull request.
 
 ### Current release limitations
-- No live Supabase or Paystack credentials are included. Payment features are code-complete but inactive until configured and tested.
+- No live Supabase credentials or bank account details are included. Online payment gateways are disabled. Manual bank transfer is the only checkout method and remains unavailable to customers until verified Wapgudys bank details are entered by a super administrator.
 - Course enrolment is staff-approved; course-specific payment processing, quizzes and certificates are not yet implemented.
 - Checkout supports NGN only. Delivery fee remains zero until actual delivery rates are configured.
 - Paid-order refunds require a separate provider refund process and are not exposed as a self-service feature.
