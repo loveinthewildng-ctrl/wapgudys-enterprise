@@ -5,7 +5,7 @@ const schema=z.object({items:z.array(z.object({product_id:z.string().uuid(),quan
 export async function POST(request:Request){
  const supabase=await createSupabaseServerClient();if(!supabase)return NextResponse.json({error:"Checkout is not configured."},{status:503});
  const {data:{user}}=await supabase.auth.getUser();if(!user)return NextResponse.json({error:"Sign in before checkout."},{status:401});
- const form=await request.formData();const parsed=schema.safeParse({items:JSON.parse(String(form.get("items")||"null")),address:JSON.parse(String(form.get("address")||"null")),note:String(form.get("note")||"")});
+ const form=await request.formData();let formPayload:unknown;try{formPayload={items:JSON.parse(String(form.get("items")||"null")),address:JSON.parse(String(form.get("address")||"null")),note:String(form.get("note")||"")};}catch{return NextResponse.json({error:"Invalid basket or delivery details."},{status:400});}const parsed=schema.safeParse(formPayload);
  if(!parsed.success)return NextResponse.json({error:"Check your basket and delivery details."},{status:400});
  const proof=form.get("proof");if(!(proof instanceof File)||proof.size<1||proof.size>5*1024*1024||!["image/jpeg","image/png","application/pdf"].includes(proof.type))return NextResponse.json({error:"Upload a JPG, PNG or PDF payment receipt up to 5 MB."},{status:400});
  const {data:instructions}=await supabase.rpc("get_bank_transfer_instructions");if(!instructions?.enabled)return NextResponse.json({error:"Bank transfer is not currently available. Please use online payment."},{status:409});
