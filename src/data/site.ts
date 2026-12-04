@@ -73,10 +73,10 @@ export const learningTracks = [
 ] as const;
 
 export const wholesaleCategories = [
-  { title: "Yam & Tubers", image: "https://images.unsplash.com/photo-1590165482129-1b8b27698780?auto=format&fit=crop&w=1000&q=85", text: "Sourcing enquiries for staple tubers and bulk buyers." },
+  { title: "Yam & Tubers", image: "https://foodjustice.de/sites/foodjustice.de/files/nigeria_yam2.jpg", text: "Sourcing enquiries for staple tubers and bulk buyers." },
   { title: "Potatoes", image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=1000&q=85", text: "Supply enquiries for retail and food-service requirements." },
   { title: "Rice & Grains", image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=1000&q=85", text: "Bulk sourcing and wholesale enquiries." },
-  { title: "Eggs", image: "https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=1000&q=85", text: "Table egg supply enquiries for trade buyers." },
-  { title: "Chicken & Poultry", image: "https://images.unsplash.com/photo-1587593810167-a84920ea0781?auto=format&fit=crop&w=1000&q=85", text: "Poultry sourcing and supply enquiries." },
+  { title: "Eggs", image: "https://www.publicdomainpictures.net/pictures/520000/velka/fresh-eggs-for-sale.jpg", text: "Table egg supply enquiries for trade buyers." },
+  { title: "Chicken & Poultry", image: "https://itp1.itopfile.com/ImageServer/8f3c0d48d1acd6ce/0/0/P8z-z683428116377.webp", text: "Poultry sourcing and supply enquiries." },
   { title: "General Merchandise", image: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1000&q=85", text: "Commercial products for business and retail buyers." }
 ] as const;
