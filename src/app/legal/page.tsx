@@ -1,0 +1,5 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = { title: "Legal & Corporate Information" };
+export default function LegalPage() {
+  return <><section className="page-hero"><div className="shell"><span className="eyebrow">Corporate information</span><h1>Legal &<br/><em>business details.</em></h1><p>Official business information and policy documents will be maintained here.</p></div></section><section className="section-pad"><div className="shell legal-panel"><h2>Wapgudys Enterprise</h2><p>Wapgudys Enterprise is a registered Nigerian business based in the Federal Capital Territory.</p><p>Registration information and the CAC certificate should be displayed here using the verified certificate copy. Sensitive proprietor details should only be published where legally required and approved.</p><p>Privacy, terms of service, returns, refunds and delivery policies will be published before the retail checkout is activated.</p><span className="coming-label">Document verification required before publication</span></div></section></>;
+}
