@@ -11,6 +11,7 @@ const links = [
   { label: "Digital Services", href: "/digital-services" },
   { label: "Learning Hub", href: "/learning-hub" },
   { label: "Wholesale", href: "/wholesale" },
+  { label: "Products", href: "/products" },
   { label: "Shop", href: "/shop" },
   { label: "Partners", href: "/partners" }
 ];
