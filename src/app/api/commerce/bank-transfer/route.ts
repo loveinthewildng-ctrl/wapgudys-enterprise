@@ -1,6 +1,7 @@
 import {NextResponse} from "next/server";
 import {z} from "zod";
 import {createSupabaseServerClient} from "@/lib/supabase/server";
+import {sendBusinessNotification} from "@/lib/notifications/email";
 const schema=z.object({items:z.array(z.object({product_id:z.string().uuid(),quantity:z.number().int().min(1).max(99)})).min(1).max(30),address:z.object({full_name:z.string().trim().min(2).max(120),phone:z.string().trim().min(7).max(30),address_line:z.string().trim().min(5).max(240),city:z.string().trim().min(2).max(100),state:z.string().trim().min(2).max(100),country:z.string().trim().default("Nigeria")}),note:z.string().trim().max(1000).optional().default("")});
 export async function POST(request:Request){
  const supabase=await createSupabaseServerClient();if(!supabase)return NextResponse.json({error:"Checkout is not configured."},{status:503});
@@ -16,5 +17,6 @@ export async function POST(request:Request){
  if(uploadError){await supabase.rpc("cancel_own_unpaid_order",{p_order_id:order.order_id});return NextResponse.json({error:"We could not store the transfer receipt. Your stock reservation has been released."},{status:502});}
  const {error:recordError}=await supabase.rpc("record_bank_transfer_payment",{p_order_id:order.order_id,p_proof_path:path,p_reference:"BT_"+crypto.randomUUID().replaceAll("-","")});
  if(recordError){await supabase.rpc("cancel_own_unpaid_order",{p_order_id:order.order_id});return NextResponse.json({error:"We could not register the transfer receipt. Please contact support."},{status:502});}
+ await sendBusinessNotification("Bank transfer receipt submitted","Order: "+order.order_number+"\nCustomer: "+user.email+"\nAmount: "+order.total+" "+order.currency+"\nReview the proof in Admin → Commerce.");
  return NextResponse.json({ok:true,orderNumber:order.order_number});
 }
