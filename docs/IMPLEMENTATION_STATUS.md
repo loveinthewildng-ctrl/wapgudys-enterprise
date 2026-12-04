@@ -44,9 +44,19 @@ Status: initial foundation committed; Supabase project setup and build verificat
 - Kept privileged order/payment writes server-side; no payment provider integration or live checkout is enabled.
 - No Supabase credentials have been committed. The project URL/key and migration application are still required before account features can operate.
 
+## Milestone 04 — Service enquiries and wholesale quotation workflow
+Status: initial customer-facing forms, API routes and staff inbox views committed; end-to-end testing pending.
+- Added validated public API endpoints for general/service enquiries and wholesale quotation requests.
+- Added contact form with service/category prefill, a wholesale request form with multiple product lines, quantities/specifications, business details and delivery location.
+- Added honeypot fields to reduce automated form spam. Server-side payload validation is performed with Zod.
+- Added staff inbox views for enquiries, wholesale quotations and digital-service records, with server-side role checks and Supabase RLS as the data boundary.
+- Wholesale remains enquiry-led: no public wholesale prices, stock promises or automatic order conversion.
+- Forms require the Supabase project URL/key and applied migration to persist submissions. No live end-to-end test has been performed; public endpoint rate limiting, email notifications, status-update actions and audit logging remain to be added before production use.
+
 ## Next milestones
-- Milestone 03 completion: configure a dedicated Supabase preview project, apply the migration, bootstrap the first administrator and test RLS with separate customer/staff accounts.
-- Milestone 04: structured digital services and wholesale enquiry/quotation management.
+- Configure a dedicated Supabase preview project, apply the migration, bootstrap the first administrator and test RLS with separate customer/staff accounts.
+- Add API rate limiting, abuse monitoring, email notifications and staff status-update/audit actions.
+- Milestone 05: complete Learning Hub enrolment, course delivery, lesson progress and instructor tools.
 - Milestone 04: structured digital services and wholesale enquiry/quotation management.
 - Milestone 05: integrated LMS, student and instructor workflows.
 - Milestone 06: retail catalogue, cart, checkout, payments and order management.
