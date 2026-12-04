@@ -34,8 +34,19 @@ Status: frontend foundation committed; build verification pending.
 - Restore and verify legacy deep links and any remaining content routes.
 - Check mobile layouts, image loading, keyboard navigation and reduced-motion behaviour.
 
+## Milestone 03 — Database, authentication and admin foundation
+Status: initial foundation committed; Supabase project setup and build verification pending.
+- Added the initial PostgreSQL migration for profiles, role assignments, CMS pages, services, partners, courses, modules, lessons, enrolments, lesson progress, wholesale items, quote requests, retail products, orders, order items, payment records, enquiries, audit logs and application settings.
+- Enabled row-level security across all application tables, with role-aware access policies for content, commerce, learning and support teams.
+- Added Supabase server/browser client utilities, session-refresh middleware and server-side role checks.
+- Added email/password sign-in at `/login`, a protected `/admin` workspace and role-gated section routes.
+- Added `supabase/README.md` with environment setup, migration instructions and a manual first-super-admin bootstrap procedure.
+- Kept privileged order/payment writes server-side; no payment provider integration or live checkout is enabled.
+- No Supabase credentials have been committed. The project URL/key and migration application are still required before account features can operate.
+
 ## Next milestones
-- Milestone 03: managed database, authentication, role model and custom CMS/admin foundation.
+- Milestone 03 completion: configure a dedicated Supabase preview project, apply the migration, bootstrap the first administrator and test RLS with separate customer/staff accounts.
+- Milestone 04: structured digital services and wholesale enquiry/quotation management.
 - Milestone 04: structured digital services and wholesale enquiry/quotation management.
 - Milestone 05: integrated LMS, student and instructor workflows.
 - Milestone 06: retail catalogue, cart, checkout, payments and order management.
