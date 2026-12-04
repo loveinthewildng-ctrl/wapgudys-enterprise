@@ -306,3 +306,9 @@
 .division-back{padding:35px 0 10px;border-top:1px solid var(--line);margin-top:55px}
 @media(max-width:980px){.business-directory{grid-template-columns:1fr}.inventory-results{grid-template-columns:repeat(2,minmax(0,1fr))}.business-directory-image{min-height:235px}}
 @media(max-width:700px){.business-intro{grid-template-columns:1fr;gap:15px;padding:55px 0 25px}.business-directory-card{grid-template-columns:1fr}.business-directory-image{min-height:205px;height:205px}.business-directory-copy{padding:21px}.division-overview{grid-template-columns:1fr;gap:0;margin-top:35px}.division-overview-image{height:245px}.division-overview-copy{padding:25px}.inventory-section{padding-top:55px;margin-top:55px}.inventory-heading{align-items:flex-start}.inventory-count{padding-left:15px}.inventory-count strong{font-size:28px}.inventory-tools{grid-template-columns:1fr}.inventory-results{grid-template-columns:1fr}.inventory-image{height:220px}.inventory-body p{min-height:0}}
+
+/* Preserve the complete square Shelly's Farm promotional artwork inside the partner cover. */
+.relationship-shellys-cover{background:#f7f6ef}
+.relationship-shellys-cover:after{display:none}
+.relationship-shellys-cover img{object-fit:contain;object-position:center;background:#f7f6ef;opacity:1;padding:0}
+.relationship-shellys-cover>span{display:none}
