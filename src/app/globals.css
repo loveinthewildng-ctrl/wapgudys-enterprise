@@ -66,3 +66,8 @@
 @media(max-width:560px){.shop-grid{grid-template-columns:1fr}.shop-product-image{height:230px}.shop-cart{padding:18px}}
 
 .bank-instructions{border:1px solid rgba(198,166,107,.35);padding:16px;background:rgba(198,166,107,.06);display:grid;gap:8px}.bank-instructions>strong{font-size:13px}.bank-instructions p{margin:0;font-size:12px;color:#c5c9be}.bank-instructions .bank-account-number{font-size:21px;letter-spacing:.12em;color:var(--gold-light)}.bank-instructions small{font-size:10px;line-height:1.6;color:#a9ada1}.bank-enable{display:flex!important;grid-template-columns:auto 1fr!important;align-items:center}.bank-enable input{width:auto!important;min-height:0!important}
+
+/* Account access in the primary navigation */
+.header-actions{display:flex;align-items:center;gap:16px;white-space:nowrap}.header-login,.header-talk{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#d2d2c9;transition:color .2s}.header-login:hover,.header-talk:hover{color:var(--gold)}.header-actions .header-contact{display:inline-flex}.mobile-account-link{display:none}
+@media(max-width:1050px){.header-actions{gap:12px}.header-talk{display:none}.header-actions .header-contact{display:inline-flex}}
+@media(max-width:760px){.header-actions{display:none}.main-nav .mobile-account-link{display:flex!important;align-items:center;gap:10px;padding:16px 0;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#d2d2c9}.main-nav .mobile-account-primary{color:var(--gold)}}
