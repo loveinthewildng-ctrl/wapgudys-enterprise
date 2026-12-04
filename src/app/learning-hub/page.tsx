@@ -1,0 +1,7 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { learningTracks } from "@/data/site";
+export const metadata: Metadata = { title: "Learning Hub" };
+export default function LearningHubPage() { return <><section className="learning-hero"><div className="learning-hero-image"><Image src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1800&q=88" alt="" fill priority sizes="100vw"/></div><div className="learning-hero-overlay"/><div className="shell learning-hero-content"><span className="eyebrow">Wapgudys Learning Hub</span><h1>Learn today.<br/><em>Build what’s next.</em></h1><p>Practical learning pathways in AI, digital marketing, content creation and online entrepreneurship.</p><span className="coming-label">Integrated learning platform · Course catalogue in development</span></div></section><section className="section-pad"><div className="shell"><div className="section-heading"><span className="eyebrow">Learning pathways</span><h2>Skills for a changing digital economy.</h2><p>Explore the subject areas planned for the Wapgudys Learning Hub. Course enrolment, student accounts and instructor profiles will become available as the learning platform is built.</p></div><div className="track-grid">{learningTracks.map((t,i)=><article key={t.title}><span>0{i+1} / LEARNING PATHWAY</span><h3>{t.title}</h3><p>{t.text}</p><small>{t.status}</small></article>)}</div></div></section></>; }
