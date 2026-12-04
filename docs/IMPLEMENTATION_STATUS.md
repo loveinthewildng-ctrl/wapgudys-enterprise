@@ -61,3 +61,15 @@ Status: initial customer-facing forms, API routes and staff inbox views committe
 - Milestone 05: integrated LMS, student and instructor workflows.
 - Milestone 06: retail catalogue, cart, checkout, payments and order management.
 - Milestone 07: end-to-end integration, security, accessibility, performance and production migration.
+
+
+## Milestone 05 — Integrated Learning Hub (implemented in rebuild branch)
+- Public Learning Hub now reads published course records from Supabase when configured; otherwise it clearly presents the six existing subject pathways as planned areas, not live courses.
+- Added published course detail pages with course description, outcomes, module outline and enquiry CTA. No instructor identities or course inventory are fabricated.
+- Added protected student dashboard for active/completed enrolments, lesson counts and progress percentages.
+- Added protected enrolled-course room with lesson content/resources and a mark-complete interaction backed by an authenticated API route.
+- Added Learning Hub staff views for course records and recent enrolments.
+- Added migration `0002_learning_access_hardening.sql` to scope instructor course/module/lesson access to assigned courses, protect lesson access, restrict enrolment visibility and allow progress updates only for enrolled students.
+- Enrolment creation remains staff/payment-gated; no public or free enrolment bypass has been introduced. Online payments, course authoring CRUD, quizzes, certificates, instructor assignment UI, email notifications and end-to-end verification remain outstanding.
+- Apply `0001_integrated_platform.sql` then `0002_learning_access_hardening.sql` to a fresh preview Supabase project. Existing Supabase environments must be checked for migration state before applying.
+- Supabase credentials, migration application, role bootstrap, sample course creation and live RLS tests remain pending. No production deployment or merge was performed.
