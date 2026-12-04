@@ -15,8 +15,8 @@ export async function POST(request:Request){
  const verified=await verify.json();const successful=verify.ok&&verified.status&&verified.data?.status==="success"&&verified.data?.reference===reference;
  const supabase=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
  const {data:before}=await supabase.from("payment_records").select("status,amount,currency,orders(order_number)").eq("provider_reference",reference).eq("provider","paystack").maybeSingle();
- const {error}=await supabase.rpc("finalise_paystack_payment",{p_reference:reference,p_event_id:String(event.data.id||reference),p_success:successful,p_amount_kobo:Number(verified.data?.amount||0),p_currency:String(verified.data?.currency||""),p_payload:{event:event.event,verified_status:verified.data?.status||"unknown"}});
- if(error)return NextResponse.json({error:"Payment finalisation failed."},{status:500});
+ const {data:finalised,error}=await supabase.rpc("finalise_paystack_payment",{p_reference:reference,p_event_id:String(event.data.id||reference),p_success:successful,p_amount_kobo:Number(verified.data?.amount||0),p_currency:String(verified.data?.currency||""),p_payload:{event:event.event,verified_status:verified.data?.status||"unknown"}});
+ if(error||finalised!==true)return NextResponse.json({error:"Payment record not ready for finalisation; retry webhook."},{status:500});
  if(successful&&before?.status==="pending"&&Number(verified.data?.amount)===Math.round(Number(before.amount)*100)&&verified.data?.currency===before.currency){const order=(before.orders as any)?.order_number||"Order";await sendBusinessNotification("Retail payment confirmed","Payment received for "+order+". Amount: "+before.amount+" "+before.currency+".");}
  return NextResponse.json({received:true});
 }
