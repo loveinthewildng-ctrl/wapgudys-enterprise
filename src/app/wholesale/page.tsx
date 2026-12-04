@@ -1,0 +1,7 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { wholesaleCategories } from "@/data/site";
+export const metadata: Metadata = { title: "Wholesale & Distribution" };
+export default function WholesalePage() { return <><section className="page-hero"><div className="shell"><span className="eyebrow">Wholesale & distribution</span><h1>Source. Supply.<br/><em>Move business forward.</em></h1><p>Product categories for retailers, trade buyers, food businesses and organisations. Share your requirements and we will review sourcing and supply options.</p></div></section><section className="section-pad"><div className="shell"><div className="section-heading"><span className="eyebrow">Product categories</span><h2>Tell us what you need.</h2><p>Wholesale pricing is provided by enquiry. Product availability, specifications, quantity and delivery arrangements are confirmed individually.</p></div><div className="category-grid category-grid-wide">{wholesaleCategories.map((c)=><article className="category-card" key={c.title}><div className="category-image"><Image src={c.image} alt="" fill sizes="(max-width: 700px) 100vw, 33vw"/></div><div><h3>{c.title}</h3><p>{c.text}</p><Link href={"/contact?category="+encodeURIComponent(c.title)}>Make an enquiry <ArrowUpRight size={14}/></Link></div></article>)}</div></div></section></>; }
