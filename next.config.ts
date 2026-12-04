@@ -9,6 +9,14 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "i.ibb.co" },
       { protocol: "https", hostname: "ibb.co" }
     ]
+  },
+  async redirects() {
+    return [
+      { source: "/services", destination: "/digital-services", permanent: true },
+      { source: "/learning", destination: "/learning-hub", permanent: true },
+      { source: "/partnerships", destination: "/partners", permanent: true },
+      { source: "/products", destination: "/shop", permanent: true }
+    ];
   }
 };
 
