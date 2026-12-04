@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import {useSearchParams} from "next/navigation";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
+  const searchParams=useSearchParams();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -18,7 +20,7 @@ export default function LoginPage() {
       const supabase = createSupabaseBrowserClient();
       const { error: authError } = await supabase.auth.signInWithPassword({ email, password });
       if (authError) throw authError;
-      window.location.assign("/account");
+      const next=searchParams.get("next");\n      window.location.assign(next && next.startsWith("/") && !next.startsWith("//") ? next : "/account");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to sign in. Please try again.");
     } finally {
