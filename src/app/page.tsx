@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight, MoveUpRight } from "lucide-react";
 import { divisions, featuredServices, learningTracks, wholesaleCategories, company } from "@/data/site";
 import { SectionHeading } from "@/components/section-heading";
 import { DivisionCard } from "@/components/division-card";
+import { HeroShowcase } from "@/components/hero-showcase";
 
 export default function HomePage() {
   return <>
@@ -11,11 +12,16 @@ export default function HomePage() {
       <div className="hero-backdrop" />
       <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
       <div className="shell hero-content">
-        <span className="eyebrow">A diversified Nigerian enterprise · Abuja, Nigeria</span>
-        <h1>We connect<br /><em>ideas to impact.</em></h1>
-        <div className="hero-bottom">
-          <p>{company.tagline} We bring commerce, creativity and digital capability together to help people and businesses move forward.</p>
-          <div className="hero-actions"><Link href="/businesses" className="button button-gold">Explore our divisions <ArrowUpRight size={17} /></Link><Link href="/about" className="button button-quiet">Discover Wapgudys</Link></div>
+        <div className="hero-layout">
+          <div className="hero-copy">
+            <span className="eyebrow">A diversified Nigerian enterprise · Abuja, Nigeria</span>
+            <h1>We connect<br /><em>ideas to impact.</em></h1>
+            <div className="hero-bottom">
+              <p>{company.tagline} We bring commerce, creativity and digital capability together to help people and businesses move forward.</p>
+              <div className="hero-actions"><Link href="/businesses" className="button button-gold">Explore our divisions <ArrowUpRight size={17} /></Link><Link href="/about" className="button button-quiet">Discover Wapgudys</Link></div>
+            </div>
+          </div>
+          <HeroShowcase />
         </div>
       </div>
       <div className="hero-index"><span>01 — 05</span><span>Commerce / Creativity / Possibility</span></div>
