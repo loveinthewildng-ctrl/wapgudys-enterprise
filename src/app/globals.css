@@ -48,3 +48,7 @@
 @media(max-width:1050px){.hero-layout{grid-template-columns:minmax(0,1fr) minmax(340px,.9fr);gap:28px}.hero-copy h1{font-size:clamp(54px,6vw,78px)}.hero-showcase{padding:15px}.showcase-stage{height:365px}.cac-preview{height:210px}}
 @media(max-width:760px){.hero{min-height:0}.hero-content{width:calc(100% - 40px);padding:68px 0 95px}.hero-layout{grid-template-columns:1fr;gap:42px}.hero-copy h1{font-size:clamp(54px,13vw,76px)}.hero-copy .hero-bottom{margin-top:28px}.hero-copy .hero-actions{flex-direction:column}.hero-showcase{max-width:560px;width:100%;margin:0 auto;padding:15px}.showcase-stage{height:355px}.cac-preview{height:195px}.showcase-partners>div{height:100px}.showcase-caption strong{font-size:15px}.hero-index{display:none}}
 @media(prefers-reduced-motion:reduce){.showcase-slide{transition:none}}
+
+
+/* Account and admin foundation */
+.contact-form{display:grid;gap:20px;max-width:560px}.contact-form label{display:grid;gap:9px;color:var(--paper);font-size:12px;letter-spacing:.04em}.contact-form input,.contact-form textarea,.contact-form select{width:100%;min-height:50px;padding:13px 15px;background:#20241d;border:1px solid rgba(255,255,255,.17);border-radius:2px;color:var(--paper);font:inherit;outline:none}.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(198,166,107,.12)}.contact-form button:disabled{opacity:.6;cursor:wait}.contact-form p{font-size:12px;color:#a9ada1;line-height:1.7}
