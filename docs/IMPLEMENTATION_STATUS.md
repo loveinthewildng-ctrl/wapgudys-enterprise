@@ -54,11 +54,9 @@ Status: initial customer-facing forms, API routes and staff inbox views committe
 - Forms require the Supabase project URL/key and applied migration to persist submissions. No live end-to-end test has been performed; public endpoint rate limiting, email notifications, status-update actions and audit logging remain to be added before production use.
 
 ## Next milestones
-- Configure a dedicated Supabase preview project, apply the migration, bootstrap the first administrator and test RLS with separate customer/staff accounts.
-- Add API rate limiting, abuse monitoring, email notifications and staff status-update/audit actions.
-- Milestone 05: complete Learning Hub enrolment, course delivery, lesson progress and instructor tools.
-- Milestone 04: structured digital services and wholesale enquiry/quotation management.
-- Milestone 05: integrated LMS, student and instructor workflows.
+- Configure a dedicated Supabase preview project, apply migrations 0001 and 0002, bootstrap the first administrator and test RLS with separate customer/staff accounts.
+- Add API rate limiting, abuse monitoring, email notifications and staff status-update/audit actions to public enquiry endpoints.
+- Complete Learning Hub course authoring controls, instructor assignment UI, enrolment approval/payment gating, quizzes and certificates.
 - Milestone 06: retail catalogue, cart, checkout, payments and order management.
 - Milestone 07: end-to-end integration, security, accessibility, performance and production migration.
 
