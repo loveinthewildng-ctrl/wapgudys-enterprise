@@ -62,7 +62,7 @@ Status: initial customer-facing forms, API routes and staff inbox views committe
 - Added Learning Hub staff views for course records and recent enrolments.
 - Added migration `0002_learning_access_hardening.sql` to scope instructor course/module/lesson access to assigned courses, protect lesson access, restrict enrolment visibility and allow progress updates only for enrolled students.
 - Enrolment creation remains staff/payment-gated; no public or free enrolment bypass has been introduced. Course editing/update controls, quizzes, certificates, dedicated course payment integration and end-to-end verification remain outstanding.
-- Apply migrations `0001_integrated_platform.sql` through `0005_learning_admin_tools.sql` in numerical order to a fresh preview Supabase project. Existing Supabase environments must be checked for migration state before applying.
+- Apply migrations `0001_integrated_platform.sql` through `0006_manual_payment_only.sql` in numerical order to a fresh preview Supabase project. Existing Supabase environments must be checked for migration state before applying.
 - Supabase credentials, migration application, role bootstrap, sample course creation and live RLS tests remain pending. No production deployment or merge was performed.
 
 
@@ -77,7 +77,7 @@ Status: manual-only payment code committed; verified bank account setup and end-
 - Added manual bank transfer workflow: super-admin-configured account instructions, private receipt storage, customer submission, pending status and staff verification/rejection. Rejection releases reserved stock; approval confirms the order.
 - Paid orders cannot be cancelled through ordinary status controls. A verified provider refund workflow remains necessary before paid-order refunds can be recorded.
 - Added database-backed HMAC public-form throttling for general enquiries and wholesale quotations.
-- No Paystack credentials or online payment provider setup is used. Supabase project credentials and verified business bank details have not been provided. Manual checkout remains locked until a super administrator enters and enables the verified business account details.
+- No Paystack credentials or online payment provider setup is used. Supabase project credentials and verified business bank details have not been provided. The supplied Moniepoint MFB account details are preloaded and enabled by migration `0006_manual_payment_only.sql`; verify account ownership and details before production transactions.
 
 ## Milestone 07 — Integration, security and production readiness
 Status: code and operational checklist committed; live acceptance testing and production cutover remain pending.
@@ -97,3 +97,12 @@ Status: code and operational checklist committed; live acceptance testing and pr
 5. Confirm delivery zones/fees, returns/refunds, privacy notice, email sender and operational support.
 6. Run the full acceptance checklist and resolve build, accessibility, mobile and security findings.
 7. Only after written acceptance, open and review a pull request into main, then schedule production migration and deployment.
+
+
+## Manual payment configuration update — 4 December 2026
+- Business instruction: disable all online payment setup and use manual bank transfer with staff confirmation only.
+- Supplied account details are seeded by migration `0006_manual_payment_only.sql`: Moniepoint MFB; WAPGUDYS ENTERPRISE; account number 7040358980.
+- Payment ledger defaults to `bank_transfer`; a database check prevents new payment records from using Paystack or Flutterwave. Existing legacy rows, if any, are not rewritten.
+- Checkout collects the actual bank transaction reference and transfer receipt. A submitted receipt remains pending; staff must independently confirm funds in the account before approving.
+- Online checkout endpoint and Paystack webhook endpoint return HTTP 410. No gateway credentials, gateway initialization or webhook secrets are required.
+- The migration must still be applied to the preview database. The supplied account details have not been independently verified by the development process. Do not enable production transfers until the account name and number have been checked directly in Moniepoint.
