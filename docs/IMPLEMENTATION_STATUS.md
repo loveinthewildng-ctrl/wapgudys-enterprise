@@ -39,7 +39,7 @@ Status: initial foundation committed; Supabase project setup and build verificat
 - Added the initial PostgreSQL migration for profiles, role assignments, CMS pages, services, partners, courses, modules, lessons, enrolments, lesson progress, wholesale items, quote requests, retail products, orders, order items, payment records, enquiries, audit logs and application settings.
 - Enabled row-level security across all application tables, with role-aware access policies for content, commerce, learning and support teams.
 - Added Supabase server/browser client utilities, session-refresh middleware and server-side role checks.
-- Added email/password sign-in at `/login`, a protected `/admin` workspace and role-gated section routes.
+- Added email/password registration at `/register`, sign-in at `/login`, a customer account portal at `/account`, a sign-out action, a protected `/admin` workspace and role-gated section routes.
 - Added `supabase/README.md` with environment setup, migration instructions and a manual first-super-admin bootstrap procedure.
 - Kept privileged order/payment writes server-side; no payment provider integration or live checkout is enabled.
 - No Supabase credentials have been committed. The project URL/key and migration application are still required before account features can operate.
