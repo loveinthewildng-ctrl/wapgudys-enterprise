@@ -1,24 +1,24 @@
 # Wapgudys Enterprise
 
-Independent official website for Wapgudys Enterprise. This repository is separate from the Alekz portfolio repository.
+Integrated corporate and commercial website rebuild.
 
-## Deploy on Vercel
+## Application stack
+- Next.js 15 / React 19 / TypeScript
+- Tailwind CSS 4 and custom design tokens
+- Framer Motion for refined interaction work
+- Supabase planned for managed PostgreSQL, authentication and storage
+- Vercel for preview and production deployment
 
-This is a static website served from the repository root.
+## Local development
+```bash
+npm install
+npm run dev
+```
 
-- Framework preset: Other
-- Build command: leave blank
-- Output directory: leave blank (or use the repository root if Vercel requests one)
-- Install command: leave blank
+## Environment configuration
+Copy `.env.example` to `.env.local` and supply the relevant values. Never commit secrets or payment credentials.
 
-Connect this repository to a dedicated Vercel project. New commits to the production branch will trigger deployments automatically.
+## Development status
+The Next.js corporate frontend is being developed on `rebuild/integrated-platform-2026-12-04`. The original static implementation remains preserved on `main` and will not be replaced until the new platform passes review and acceptance testing.
 
-The site uses Three.js from a public CDN for its animated hero sculpture and Google Fonts for typography.
-
-## Local preview
-
-Open `index.html` in a browser, or run a local static server from the repository root.
-
-## Business details
-
-Wapgudys Enterprise is a registered Nigerian business based in the Federal Capital Territory. CAC BN 9299776. Contact: wapgudys@gmail.com.
+See `docs/REBUILD_AUDIT.md` for the migration baseline and implementation rules.
