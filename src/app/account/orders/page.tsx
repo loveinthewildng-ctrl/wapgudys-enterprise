@@ -1,0 +1,9 @@
+import Link from "next/link";
+import {redirect} from "next/navigation";
+import {getCurrentUserAndRoles} from "@/lib/auth/roles";
+export const metadata={title:"My orders"};
+export default async function OrdersPage(){
+ const {supabase,user}=await getCurrentUserAndRoles();if(!supabase)return <section className="section-pad"><div className="shell"><h1>Orders <em>coming soon.</em></h1></div></section>;if(!user)redirect("/login?next=/account/orders");
+ const {data,error}=await supabase.from("orders").select("id,order_number,status,total,currency,created_at,order_items(product_name,quantity,unit_price,line_total),payment_records(status,provider,provider_reference)").eq("customer_id",user.id).order("created_at",{ascending:false});
+ return <section className="section-pad"><div className="shell"><span className="eyebrow">Your account</span><h1>My <em>orders.</em></h1>{error&&<p className="form-error">Unable to load order history.</p>}<div className="staff-records">{(data??[]).map((o:any)=><article className="staff-record" key={o.id}><div className="staff-record-head"><div><h3>{o.order_number}</h3><p>{new Date(o.created_at).toLocaleString("en-NG")}</p></div><span className="record-status">{o.status}</span></div>{(o.order_items??[]).map((i:any)=><p key={i.product_name}>{i.quantity} × {i.product_name} — {new Intl.NumberFormat("en-NG",{style:"currency",currency:o.currency||"NGN"}).format(i.line_total)}</p>)}<strong>{new Intl.NumberFormat("en-NG",{style:"currency",currency:o.currency||"NGN"}).format(o.total)}</strong><p>Payment: {(o.payment_records??[]).map((p:any)=>p.status).join(", ")||"Awaiting payment"}</p></article>)}{!error&&!(data??[]).length&&<p>No orders yet. <Link className="text-link" href="/shop">Explore the shop ↗</Link></p>}</div></div></section>;
+}
