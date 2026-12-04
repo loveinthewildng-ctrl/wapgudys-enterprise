@@ -326,24 +326,24 @@ create policy "students manage own progress" on public.lesson_progress for all u
 
 create policy "published wholesale items public read" on public.wholesale_items for select using (status='published' or public.has_role(array['super_admin','commerce_manager']::public.app_role[]));
 create policy "commerce staff manage wholesale" on public.wholesale_items for all using (public.has_role(array['super_admin','commerce_manager']::public.app_role[])) with check (public.has_role(array['super_admin','commerce_manager']::public.app_role[]));
-create policy "public can submit quote requests" on public.quote_requests for insert with check (true);
+create policy "public can submit quote requests" on public.quote_requests for insert with check (customer_id is null or customer_id=auth.uid());
 create policy "customer or commerce staff read quotes" on public.quote_requests for select using (customer_id=auth.uid() or public.has_role(array['super_admin','commerce_manager','customer_support']::public.app_role[]));
 create policy "commerce staff update quotes" on public.quote_requests for update using (public.has_role(array['super_admin','commerce_manager','customer_support']::public.app_role[])) with check (public.has_role(array['super_admin','commerce_manager','customer_support']::public.app_role[]));
 
 create policy "published retail products public read" on public.retail_products for select using (status='published' or public.has_role(array['super_admin','commerce_manager']::public.app_role[]));
 create policy "commerce staff manage retail products" on public.retail_products for all using (public.has_role(array['super_admin','commerce_manager']::public.app_role[])) with check (public.has_role(array['super_admin','commerce_manager']::public.app_role[]));
 create policy "customers read own orders" on public.orders for select using (customer_id=auth.uid() or public.has_role(array['super_admin','commerce_manager','customer_support']::public.app_role[]));
-create policy "customers create own orders" on public.orders for insert with check (customer_id=auth.uid());
+-- Order creation is server-only: validate inventory, totals and ownership in a trusted route before writing.
 create policy "commerce staff update orders" on public.orders for update using (public.has_role(array['super_admin','commerce_manager']::public.app_role[])) with check (public.has_role(array['super_admin','commerce_manager']::public.app_role[]));
 create policy "customers read own order items" on public.order_items for select using (exists(select 1 from public.orders o where o.id=order_id and (o.customer_id=auth.uid() or public.has_role(array['super_admin','commerce_manager','customer_support']::public.app_role[]))));
-create policy "customers create own order items" on public.order_items for insert with check (exists(select 1 from public.orders o where o.id=order_id and o.customer_id=auth.uid()));
+-- Order item creation is server-only; clients cannot set trusted prices or quantities.
 create policy "commerce staff manage order items" on public.order_items for all using (public.has_role(array['super_admin','commerce_manager']::public.app_role[])) with check (public.has_role(array['super_admin','commerce_manager']::public.app_role[]));
 
 create policy "customers read own payments" on public.payment_records for select using (customer_id=auth.uid() or public.has_role(array['super_admin','commerce_manager','customer_support']::public.app_role[]));
-create policy "customers submit pending payment" on public.payment_records for insert with check (customer_id=auth.uid() and status='pending');
+-- Payment initiation and bank-transfer proof registration are server-only operations.
 create policy "commerce staff verify payments" on public.payment_records for update using (public.has_role(array['super_admin','commerce_manager']::public.app_role[])) with check (public.has_role(array['super_admin','commerce_manager']::public.app_role[]));
 
-create policy "public can submit enquiries" on public.enquiries for insert with check (true);
+create policy "public can submit enquiries" on public.enquiries for insert with check (customer_id is null or customer_id=auth.uid());
 create policy "customer or support read enquiries" on public.enquiries for select using (customer_id=auth.uid() or public.has_role(array['super_admin','content_admin','commerce_manager','customer_support']::public.app_role[]));
 create policy "staff update enquiries" on public.enquiries for update using (public.has_role(array['super_admin','content_admin','commerce_manager','customer_support']::public.app_role[])) with check (public.has_role(array['super_admin','content_admin','commerce_manager','customer_support']::public.app_role[]));
 
