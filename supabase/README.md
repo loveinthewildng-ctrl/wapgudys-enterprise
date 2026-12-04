@@ -51,7 +51,8 @@ Configure allowed redirect URLs in Supabase Auth for the local and Vercel previe
 
 
 ## 6. Retail and payment configuration
-- Add products from Admin → Commerce. Set a real price, currency, stock quantity and approved image URLs. Only publish products ready to sell.
+- Add products from Admin → Commerce.
+- Add courses, modules and lessons from Admin → Learning Hub. Assign an instructor using that instructor account's Supabase Auth user UUID. Student enrolment is staff-approved only; the approver must explicitly attest that course payment was verified or the course is free. Set a real price, currency, stock quantity and approved image URLs. Only publish products ready to sell.
 - Configure Paystack test keys first. Set the webhook endpoint to `/api/commerce/paystack-webhook`. The server verifies the webhook signature and independently verifies the transaction reference, amount and currency before marking an order confirmed.
 - Configure `SUPABASE_SERVICE_ROLE_KEY` only in server-side Vercel environment variables for webhook processing. Never expose it to client-side code.
 - Manual transfer is disabled until a super administrator saves and enables the verified business bank details in Admin → Commerce. Customers can then upload a JPG, PNG or PDF receipt (up to 5 MB); the payment remains pending until commerce staff review and verify it.
