@@ -12,7 +12,7 @@ export default async function AccountPage() {
 
   const {data:profile}=await supabase.from("profiles").select("full_name,phone").eq("id",user.id).maybeSingle();
   const tiles=[
-    ["My learning","Your courses, enrolments and lesson progress.","/learning-hub"],
+    ["My learning","Your courses, enrolments and lesson progress.","/account/learning"],
     ["My orders","Retail orders and fulfilment updates.","/shop"],
     ["My enquiries","Service requests and wholesale quotations.","/contact"],
     ["Account details","Your contact information and account settings.","/account"]
