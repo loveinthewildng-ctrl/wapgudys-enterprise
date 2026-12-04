@@ -196,7 +196,7 @@ alter table public.public_rate_limits enable row level security;
 create or replace function public.consume_public_rate_limit(p_key text,p_max_hits integer,p_window_seconds integer)
 returns boolean language plpgsql security definer set search_path=public as $$
 declare bucket timestamptz:=to_timestamp(floor(extract(epoch from now())/greatest(p_window_seconds,1))*greatest(p_window_seconds,1));
-declare hits integer;
+ hits integer;
 begin
  if length(p_key)<32 or length(p_key)>128 or p_max_hits<1 or p_window_seconds<1 then return false; end if;
  insert into public.public_rate_limits(rate_key,bucket_start,hit_count) values(p_key,bucket,1)
