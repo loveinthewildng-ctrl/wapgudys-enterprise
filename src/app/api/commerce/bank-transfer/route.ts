@@ -9,7 +9,7 @@ export async function POST(request:Request){
  const form=await request.formData();let formPayload:unknown;try{formPayload={items:JSON.parse(String(form.get("items")||"null")),address:JSON.parse(String(form.get("address")||"null")),note:String(form.get("note")||"")};}catch{return NextResponse.json({error:"Invalid basket or delivery details."},{status:400});}const parsed=schema.safeParse(formPayload);
  if(!parsed.success)return NextResponse.json({error:"Check your basket and delivery details."},{status:400});
  const proof=form.get("proof");if(!(proof instanceof File)||proof.size<1||proof.size>5*1024*1024||!["image/jpeg","image/png","application/pdf"].includes(proof.type))return NextResponse.json({error:"Upload a JPG, PNG or PDF payment receipt up to 5 MB."},{status:400});
- const {data:instructions}=await supabase.rpc("get_bank_transfer_instructions");if(!instructions?.enabled)return NextResponse.json({error:"Bank transfer is not currently available. Please use online payment."},{status:409});
+ const {data:instructions}=await supabase.rpc("get_bank_transfer_instructions");if(!instructions?.enabled)return NextResponse.json({error:"Manual bank transfer is temporarily unavailable. Please contact Wapgudys Enterprise."},{status:409});
  const {data:created,error}=await supabase.rpc("create_retail_order",{p_customer_id:user.id,p_lines:parsed.data.items,p_address:parsed.data.address,p_note:parsed.data.note});
  if(error||!created?.[0])return NextResponse.json({error:"We could not create your order. Check stock and try again."},{status:409});
  const order=created[0],extension=proof.type==="application/pdf"?"pdf":proof.type==="image/png"?"png":"jpg",path=user.id+"/"+order.order_id+"/"+crypto.randomUUID()+"."+extension;
