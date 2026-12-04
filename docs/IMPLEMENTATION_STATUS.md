@@ -67,7 +67,7 @@ Status: initial customer-facing forms, API routes and staff inbox views committe
 
 
 ## Milestone 06 — Retail, checkout and payment workflows
-Status: application workflows committed; provider, database and end-to-end verification pending.
+Status: manual-only payment code committed; verified bank account setup and end-to-end testing pending.
 - Added a database-backed shop catalogue for published products with available stock; prices and quantities are sourced from the database, not client input.
 - Added shopping basket, delivery details, authenticated checkout and customer order history.
 - Added atomic PostgreSQL checkout that locks product rows, validates publication and stock, computes authoritative totals and reserves stock.
@@ -77,22 +77,22 @@ Status: application workflows committed; provider, database and end-to-end verif
 - Added manual bank transfer workflow: super-admin-configured account instructions, private receipt storage, customer submission, pending status and staff verification/rejection. Rejection releases reserved stock; approval confirms the order.
 - Paid orders cannot be cancelled through ordinary status controls. A verified provider refund workflow remains necessary before paid-order refunds can be recorded.
 - Added database-backed HMAC public-form throttling for general enquiries and wholesale quotations.
-- No Paystack credentials, Supabase project credentials, bank details or service-role secrets have been committed. Payment methods remain inactive until environment and account settings are configured.
+- No Paystack credentials or online payment provider setup is used. Supabase project credentials and verified business bank details have not been provided. Manual checkout remains locked until a super administrator enters and enables the verified business account details.
 
 ## Milestone 07 — Integration, security and production readiness
 Status: code and operational checklist committed; live acceptance testing and production cutover remain pending.
 - Added private receipt storage policies, staff-only payment verification, customer ownership checks and role-protected commerce endpoints.
 - Added audit entries for bank transfer decisions and order status changes.
-- Added environment-variable and migration instructions, webhook configuration, rate-limit settings and preview acceptance test plan.
-- Production cutover checklist documents customer/staff tests, payment-provider tests, legal policy review, delivery/refund policy, backups, monitoring and accessibility/performance checks.
+- Added environment-variable and migration instructions, manual bank transfer setup, rate-limit settings and preview acceptance test plan.
+- Production cutover checklist documents customer/staff tests, manual transfer tests, legal policy review, delivery/refund policy, backups, monitoring and accessibility/performance checks.
 - GitHub workflow is configured for TypeScript and Next.js build checks, but the latest Actions run has not yet been observed. No successful build or end-to-end test is claimed.
-- Supabase preview configuration, migration application, initial super-admin bootstrap, real product and course data, verified business bank account details, verified business bank details, verified email sender, delivery rates and privacy/refund policy approval are required before launch.
+- Supabase preview configuration, migration application, initial super-admin bootstrap, real product and course data, verified business bank account details, verified email sender, delivery rates and privacy/refund policy approval are required before launch.
 - A draft pull request (#2) has been opened for review. GitHub reported the Vercel preview deployment was rate-limited and can be retried in 24 hours; no preview URL was generated. Production main remains unchanged; no merge or production deployment was made.
 
 ## Remaining launch gates
 1. Configure preview Supabase and apply migrations 0001–0005 in order.
-2. Set Vercel preview environment variables; set Paystack test keys and webhook, plus RATE_LIMIT_SECRET.
-3. Bootstrap super-admin and test customer/staff RLS, payment webhooks, bank transfer receipt upload and stock restoration.
+2. Set Vercel preview environment variables; set RATE_LIMIT_SECRET; no payment gateway credentials are needed.
+3. Bootstrap super-admin and test customer/staff RLS, manual transfer receipt upload, staff confirmation and stock restoration.
 4. Enter verified business bank details and actual retail product inventory/prices.
 5. Confirm delivery zones/fees, returns/refunds, privacy notice, email sender and operational support.
 6. Run the full acceptance checklist and resolve build, accessibility, mobile and security findings.
