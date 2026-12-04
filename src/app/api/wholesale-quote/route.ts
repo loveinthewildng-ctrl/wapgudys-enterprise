@@ -13,5 +13,6 @@ export async function POST(request:Request){
  const supabase=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
  const {error}=await supabase.from("quote_requests").insert({name:parsed.data.name,email:parsed.data.email,phone:parsed.data.phone||null,organisation:parsed.data.organisation||null,delivery_location:parsed.data.delivery_location,items:parsed.data.items,notes:parsed.data.notes||null,customer_id:null});
  if(error)return NextResponse.json({error:"We could not save your request. Please email wapgudysenterprise@gmail.com."},{status:502});
- await sendBusinessNotification("New wholesale quotation request","From: "+parsed.data.name+" <"+parsed.data.email+">\nOrganisation: "+parsed.data.organisation+"\nDelivery: "+parsed.data.delivery_location+"\nItems: "+JSON.stringify(parsed.data.items)+"\nNotes: "+parsed.data.notes);\n return NextResponse.json({ok:true});
+ await sendBusinessNotification("New wholesale quotation request","From: "+parsed.data.name+" <"+parsed.data.email+">\nOrganisation: "+parsed.data.organisation+"\nDelivery: "+parsed.data.delivery_location+"\nItems: "+JSON.stringify(parsed.data.items)+"\nNotes: "+parsed.data.notes);
+ return NextResponse.json({ok:true});
 }
