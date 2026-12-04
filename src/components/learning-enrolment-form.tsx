@@ -1,0 +1,7 @@
+"use client";
+import {useState} from "react";
+export function LearningEnrolmentForm({courseId}:{courseId:string}){
+ const [studentId,setStudentId]=useState("");const [note,setNote]=useState("");const [verified,setVerified]=useState(false);const [message,setMessage]=useState("");const [busy,setBusy]=useState(false);
+ async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setMessage("");try{const r=await fetch("/api/admin/learning/enrolments",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({courseId,studentId,paymentVerified:verified,note})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Could not approve enrolment.");setStudentId("");setNote("");setVerified(false);setMessage("Enrolment approved. Refresh the page to see the updated list.");}catch(e){setMessage(e instanceof Error?e.message:"Could not approve enrolment.");}finally{setBusy(false);}}
+ return <form className="inline-admin-form" onSubmit={submit}><input required placeholder="Student account UUID" value={studentId} onChange={e=>setStudentId(e.target.value)}/><input placeholder="Payment reference / staff note" value={note} onChange={e=>setNote(e.target.value)}/><label><input type="checkbox" required checked={verified} onChange={e=>setVerified(e.target.checked)}/> I verified payment or confirmed this is a free course</label><button disabled={busy}>{busy?"Approving…":"Approve enrolment"}</button>{message&&<small role="status">{message}</small>}</form>;
+}

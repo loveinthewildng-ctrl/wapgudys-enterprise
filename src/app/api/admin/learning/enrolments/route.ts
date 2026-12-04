@@ -1,0 +1,5 @@
+import {NextResponse} from "next/server";
+import {z} from "zod";
+import {getCurrentUserAndRoles} from "@/lib/auth/roles";
+const schema=z.object({courseId:z.string().uuid(),studentId:z.string().uuid(),paymentVerified:z.literal(true),note:z.string().trim().max(500).default("")});
+export async function POST(request:Request){const {supabase,user,roles}=await getCurrentUserAndRoles();if(!supabase||!user)return NextResponse.json({error:"Sign in required."},{status:401});if(!roles.some(r=>["super_admin","learning_admin"].includes(r)))return NextResponse.json({error:"Learning administrator access required."},{status:403});const p=schema.safeParse(await request.json().catch(()=>null));if(!p.success)return NextResponse.json({error:"Confirm course and student details, and attest payment/free-course eligibility."},{status:400});const {data,error}=await supabase.rpc("approve_course_enrolment",{p_course_id:p.data.courseId,p_student_id:p.data.studentId,p_payment_verified:p.data.paymentVerified,p_note:p.data.note});if(error)return NextResponse.json({error:error.message},{status:409});return NextResponse.json({ok:true,id:data});}

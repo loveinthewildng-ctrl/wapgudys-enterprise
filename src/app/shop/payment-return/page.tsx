@@ -1,0 +1,7 @@
+import Link from "next/link";
+import {createSupabaseServerClient} from "@/lib/supabase/server";
+export default async function PaymentReturnPage({searchParams}:{searchParams:Promise<{reference?:string;trxref?:string}>}){
+ const params=await searchParams,ref=params.reference||params.trxref,supabase=await createSupabaseServerClient();let status="pending",orderNumber="";
+ if(supabase&&ref){const {data:{user}}=await supabase.auth.getUser();if(user){const {data}=await supabase.from("payment_records").select("status,orders(order_number)").eq("provider_reference",ref).eq("customer_id",user.id).maybeSingle();if(data){status=data.status;orderNumber=(data.orders as any)?.order_number||"";}}}
+ return <section className="section-pad"><div className="shell" style={{maxWidth:680}}><span className="eyebrow">Wapgudys online shop</span><h1>Payment <em>{status==="paid"?"received.":"processing."}</em></h1>{status==="paid"? <p>Your payment has been confirmed. {orderNumber?"Order reference: "+orderNumber+".":""} You can view your order history from your account.</p>:<p>Your payment is being checked securely. This page may take a short time to update. Do not make another payment for the same order while the status is pending.</p>}<div className="hero-actions"><Link className="button button-gold" href="/account/orders">View my orders ↗</Link><Link className="text-link" href="/shop">Return to shop</Link></div></div></section>;
+}
