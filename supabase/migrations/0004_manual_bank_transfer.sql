@@ -56,3 +56,16 @@ begin
 end $$;
 revoke all on function public.verify_bank_transfer(uuid,boolean) from public,anon;
 grant execute on function public.verify_bank_transfer(uuid,boolean) to authenticated;
+
+create or replace function public.get_bank_transfer_instructions()
+returns jsonb language sql stable security definer set search_path=public as $$
+ select case
+  when coalesce((value->>'enabled')::boolean,false)
+   and length(trim(coalesce(value->>'bank_name','')))>0
+   and length(trim(coalesce(value->>'account_name','')))>0
+   and length(trim(coalesce(value->>'account_number','')))>0
+  then value else null end
+ from public.app_settings where key='bank_transfer_instructions';
+$$;
+revoke all on function public.get_bank_transfer_instructions() from public;
+grant execute on function public.get_bank_transfer_instructions() to anon,authenticated;
