@@ -16,7 +16,7 @@ Copy `.env.example` to `.env.local` and set:
 
 ## 2. Apply the schema
 
-In the Supabase SQL Editor, review and run these migrations in order, once each: `0001_integrated_platform.sql`, `0002_learning_access_hardening.sql`, `0003_retail_checkout_payments.sql`, and `0004_manual_bank_transfer.sql`. They create the integrated platform schema, scoped Learning Hub access, atomic inventory/order checkout, Paystack payment verification, public-form rate limiting, private bank-transfer receipt storage and staff verification.
+In the Supabase SQL Editor, review and run these migrations in order, once each: `0001_integrated_platform.sql`, `0002_learning_access_hardening.sql`, `0003_retail_checkout_payments.sql`, `0004_manual_bank_transfer.sql`, and `0005_learning_admin_tools.sql`. They create the integrated platform schema, scoped Learning Hub access, atomic inventory/order checkout, Paystack payment verification, public-form rate limiting, private bank-transfer receipt storage and staff verification.
 
 The migration enables row-level security on all application tables. Transactional writes for orders, order items and payment records are intentionally reserved for trusted server routes; never accept client-submitted totals as authoritative.
 
@@ -42,11 +42,11 @@ Configure allowed redirect URLs in Supabase Auth for the local and Vercel previe
 
 ## 5. Before enabling transactions
 
-- Implement server-side inventory reservation and authoritative order totals.
-- Validate Paystack/Flutterwave webhook signatures and idempotency.
+- Verify the implemented inventory reservation and authoritative order totals in preview.
+- Test Paystack webhook signatures, provider verification and idempotency.
 - Keep provider secret keys server-side.
 - Treat bank-transfer proof as pending until an authorised staff member verifies it.
-- Add audit events for privileged changes and payment verification.
+- Review audit events for privileged changes and payment verification.
 - Test customer/staff access with separate accounts before production cutover.
 
 
