@@ -13,5 +13,6 @@ export async function POST(request:Request){
  const supabase=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
  const {error}=await supabase.from("enquiries").insert({name:parsed.data.name,email:parsed.data.email,phone:parsed.data.phone||null,subject:parsed.data.subject,message:parsed.data.message,source:parsed.data.source,customer_id:null});
  if(error)return NextResponse.json({error:"We could not save your enquiry. Please email wapgudysenterprise@gmail.com."},{status:502});
- await sendBusinessNotification("New website enquiry: "+parsed.data.subject,"From: "+parsed.data.name+" <"+parsed.data.email+">\nPhone: "+parsed.data.phone+"\n\n"+parsed.data.message);\n return NextResponse.json({ok:true});
+ await sendBusinessNotification("New website enquiry: "+parsed.data.subject,"From: "+parsed.data.name+" <"+parsed.data.email+">\nPhone: "+parsed.data.phone+"\n\n"+parsed.data.message);
+ return NextResponse.json({ok:true});
 }
