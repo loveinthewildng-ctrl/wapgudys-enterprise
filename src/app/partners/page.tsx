@@ -1,0 +1,6 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+export const metadata: Metadata = { title: "Partners & Clients" };
+const names = ["Shelly’s Farm","Awadaland Interior Ltd","Master’s Pool","Tiano Hotels","Toby’s Electrical","iTeach Africa","PR Times"];
+export default function PartnersPage() { return <><section className="page-hero"><div className="shell"><span className="eyebrow">Our network</span><h1>Better connections.<br/><em>Stronger possibilities.</em></h1><p>Explore organisations and commercial relationships associated with Wapgudys Enterprise. Partner profiles and approved brand assets will be published as each listing is verified.</p></div></section><section className="section-pad"><div className="shell"><div className="partner-note">Partner names are retained from the existing website content. Individual descriptions, logos and relationship details will be reviewed before publication.</div><div className="partner-list">{names.map((n,i)=><div key={n}><span>0{i+1}</span><h3>{n}</h3><small>Profile verification in progress</small></div>)}</div><Link href="/contact" className="text-link">Discuss a partnership <ArrowUpRight size={16}/></Link></div></section></>; }
