@@ -45,3 +45,23 @@ begin
 end $$;
 revoke all on function public.create_course_lesson(uuid,text,jsonb,text,integer,boolean,integer) from public,anon;
 grant execute on function public.create_course_lesson(uuid,text,jsonb,text,integer,boolean,integer) to authenticated;
+
+create or replace function public.approve_course_enrolment(p_course_id uuid,p_student_id uuid,p_payment_verified boolean,p_note text)
+returns uuid language plpgsql security definer set search_path=public as $$
+declare new_id uuid; course_price numeric;
+begin
+ if not public.has_role(array['super_admin','learning_admin']::public.app_role[]) then raise exception 'Learning administrator access required'; end if;
+ if not p_payment_verified then raise exception 'Payment or free-course eligibility must be verified'; end if;
+ select price into course_price from public.courses where id=p_course_id and status='published';
+ if not found then raise exception 'Published course not found'; end if;
+ if not exists(select 1 from auth.users where id=p_student_id) then raise exception 'Student account not found'; end if;
+ insert into public.enrolments(course_id,student_id,status)
+ values(p_course_id,p_student_id,'active')
+ on conflict(course_id,student_id) do update set status='active',completed_at=null
+ returning id into new_id;
+ insert into public.audit_logs(actor_id,action,entity_type,entity_id,details)
+ values(auth.uid(),'course_enrolment_approved','enrolment',new_id::text,jsonb_build_object('course_id',p_course_id,'student_id',p_student_id,'course_price',course_price,'staff_note',left(coalesce(p_note,''),500)));
+ return new_id;
+end $$;
+revoke all on function public.approve_course_enrolment(uuid,uuid,boolean,text) from public,anon;
+grant execute on function public.approve_course_enrolment(uuid,uuid,boolean,text) to authenticated;
