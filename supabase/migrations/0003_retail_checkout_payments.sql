@@ -204,8 +204,8 @@ begin
  returning hit_count into hits;
  return hits<=p_max_hits;
 end $$;
-revoke all on function public.consume_public_rate_limit(text,integer,integer) from public;
-grant execute on function public.consume_public_rate_limit(text,integer,integer) to anon,authenticated;
+revoke all on function public.consume_public_rate_limit(text,integer,integer) from public,anon,authenticated;
+grant execute on function public.consume_public_rate_limit(text,integer,integer) to service_role;
 
 create or replace function public.cancel_unpaid_order_by_staff(p_order_id uuid)
 returns boolean language plpgsql security definer set search_path=public as $$
