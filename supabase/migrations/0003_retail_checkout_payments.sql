@@ -206,3 +206,21 @@ begin
 end $$;
 revoke all on function public.consume_public_rate_limit(text,integer,integer) from public;
 grant execute on function public.consume_public_rate_limit(text,integer,integer) to anon,authenticated;
+
+create or replace function public.cancel_unpaid_order_by_staff(p_order_id uuid)
+returns boolean language plpgsql security definer set search_path=public as $$
+declare o public.orders%rowtype; item record;
+begin
+ if not public.has_role(array['super_admin','commerce_manager']::public.app_role[]) then raise exception 'Commerce staff access required'; end if;
+ select * into o from public.orders where id=p_order_id and status in ('pending','confirmed') for update;
+ if not found then return false; end if;
+ if exists(select 1 from public.payment_records where order_id=o.id and status='paid') then raise exception 'A paid order requires a separately verified refund'; end if;
+ for item in select product_id,quantity from public.order_items where order_id=o.id and product_id is not null loop
+  update public.retail_products set inventory_quantity=inventory_quantity+item.quantity where id=item.product_id;
+ end loop;
+ update public.payment_records set status='rejected',updated_at=now() where order_id=o.id and status='pending';
+ update public.orders set status='cancelled',updated_at=now() where id=o.id;
+ return true;
+end $$;
+revoke all on function public.cancel_unpaid_order_by_staff(uuid) from public,anon;
+grant execute on function public.cancel_unpaid_order_by_staff(uuid) to authenticated;
