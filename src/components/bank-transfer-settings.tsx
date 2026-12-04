@@ -1,0 +1,10 @@
+"use client";
+import {useState} from "react";
+import {createSupabaseBrowserClient} from "@/lib/supabase/client";
+export function BankTransferSettings(){
+ const [v,setV]=useState({enabled:false,bank_name:"",account_name:"",account_number:"",account_type:"Business",instructions:""});
+ const [message,setMessage]=useState("");const [busy,setBusy]=useState(false);
+ async function load(){const client=createSupabaseBrowserClient();const {data}=await client.from("app_settings").select("value").eq("key","bank_transfer_instructions").maybeSingle();if(data?.value)setV({...v,...data.value});}
+ async function save(){setBusy(true);setMessage("");try{const client=createSupabaseBrowserClient();const {error}=await client.from("app_settings").upsert({key:"bank_transfer_instructions",value:v});if(error)throw error;setMessage("Bank transfer instructions saved.");}catch(e){setMessage(e instanceof Error?e.message:"Could not save settings.");}finally{setBusy(false);}}
+ return <section className="admin-product-form"><div className="staff-record-head"><h3>Manual bank transfer settings</h3><button type="button" onClick={load}>Load saved details</button></div><p>Only enable this after confirming the business account details. Customers will see these instructions at checkout.</p><label className="bank-enable"><input type="checkbox" checked={v.enabled} onChange={e=>setV({...v,enabled:e.target.checked})}/> Enable bank transfer</label>{(["bank_name","account_name","account_number","account_type","instructions"] as const).map(k=><label key={k}>{({bank_name:"Bank",account_name:"Account name",account_number:"Account number",account_type:"Account type",instructions:"Transfer instructions"} as any)[k]}<input value={v[k]} onChange={e=>setV({...v,[k]:e.target.value})}/></label>)}<button className="button button-gold" type="button" onClick={save} disabled={busy}>{busy?"Saving…":"Save bank details"}</button>{message&&<p role="status">{message}</p>}</section>;
+}
