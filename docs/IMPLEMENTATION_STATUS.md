@@ -71,3 +71,36 @@ Status: initial customer-facing forms, API routes and staff inbox views committe
 - Enrolment creation remains staff/payment-gated; no public or free enrolment bypass has been introduced. Online payments, course authoring CRUD, quizzes, certificates, instructor assignment UI, email notifications and end-to-end verification remain outstanding.
 - Apply `0001_integrated_platform.sql` then `0002_learning_access_hardening.sql` to a fresh preview Supabase project. Existing Supabase environments must be checked for migration state before applying.
 - Supabase credentials, migration application, role bootstrap, sample course creation and live RLS tests remain pending. No production deployment or merge was performed.
+
+
+## Milestone 06 — Retail, checkout and payment workflows
+Status: application workflows committed; provider, database and end-to-end verification pending.
+- Added a database-backed shop catalogue for published products with available stock; prices and quantities are sourced from the database, not client input.
+- Added shopping basket, delivery details, authenticated checkout and customer order history.
+- Added atomic PostgreSQL checkout that locks product rows, validates publication and stock, computes authoritative totals and reserves stock.
+- Added Paystack transaction initialisation and signed webhook handling. The webhook independently verifies the provider transaction and checks reference, amount and currency before confirming an order.
+- Added webhook event idempotency, failed-payment stock release, checkout-failure stock release and protected order status controls.
+- Added commerce staff product creation, product publication/stock listing, order inbox and payment ledger.
+- Added manual bank transfer workflow: super-admin-configured account instructions, private receipt storage, customer submission, pending status and staff verification/rejection. Rejection releases reserved stock; approval confirms the order.
+- Paid orders cannot be cancelled through ordinary status controls. A verified provider refund workflow remains necessary before paid-order refunds can be recorded.
+- Added database-backed HMAC public-form throttling for general enquiries and wholesale quotations.
+- No Paystack credentials, Supabase project credentials, bank details or service-role secrets have been committed. Payment methods remain inactive until environment and account settings are configured.
+
+## Milestone 07 — Integration, security and production readiness
+Status: code and operational checklist committed; live acceptance testing and production cutover remain pending.
+- Added private receipt storage policies, staff-only payment verification, customer ownership checks and role-protected commerce endpoints.
+- Added audit entries for bank transfer decisions and order status changes.
+- Added environment-variable and migration instructions, webhook configuration, rate-limit settings and preview acceptance test plan.
+- Production cutover checklist documents customer/staff tests, payment-provider tests, legal policy review, delivery/refund policy, backups, monitoring and accessibility/performance checks.
+- GitHub workflow is configured for TypeScript and Next.js build checks, but the latest Actions run has not yet been observed. No successful build or end-to-end test is claimed.
+- Supabase preview configuration, migration application, initial super-admin bootstrap, real product and course data, verified business bank account details, Paystack onboarding, verified email sender, delivery rates and privacy/refund policy approval are required before launch.
+- Production main remains unchanged; no merge or production deployment was made.
+
+## Remaining launch gates
+1. Configure preview Supabase and apply migrations 0001–0004 in order.
+2. Set Vercel preview environment variables; set Paystack test keys and webhook, plus RATE_LIMIT_SECRET.
+3. Bootstrap super-admin and test customer/staff RLS, payment webhooks, bank transfer receipt upload and stock restoration.
+4. Enter verified business bank details and actual retail product inventory/prices.
+5. Confirm delivery zones/fees, returns/refunds, privacy notice, email sender and operational support.
+6. Run the full acceptance checklist and resolve build, accessibility, mobile and security findings.
+7. Only after written acceptance, open and review a pull request into main, then schedule production migration and deployment.
