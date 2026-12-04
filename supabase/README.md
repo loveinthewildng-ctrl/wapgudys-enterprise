@@ -15,7 +15,7 @@ Copy `.env.example` to `.env.local` and set:
 
 ## 2. Apply the schema
 
-In the Supabase SQL Editor, review and run these migrations in order, once each: `0001_integrated_platform.sql`, `0002_learning_access_hardening.sql`, `0003_retail_checkout_payments.sql`, `0004_manual_bank_transfer.sql`, and `0005_learning_admin_tools.sql`. They create the integrated platform schema, scoped Learning Hub access, atomic inventory/order checkout, manual bank-transfer confirmation, public-form rate limiting, private bank-transfer receipt storage and staff verification.
+In the Supabase SQL Editor, review and run these migrations in order, once each: `0001_integrated_platform.sql`, `0002_learning_access_hardening.sql`, `0003_retail_checkout_payments.sql`, `0004_manual_bank_transfer.sql`, `0005_learning_admin_tools.sql`, and `0006_manual_payment_only.sql`. They create the integrated platform schema, scoped Learning Hub access, atomic inventory/order checkout, manual bank-transfer confirmation, public-form rate limiting, private bank-transfer receipt storage and staff verification.
 
 The migration enables row-level security on all application tables. Transactional writes for orders, order items and payment records are intentionally reserved for trusted server routes; never accept client-submitted totals as authoritative.
 
@@ -43,7 +43,7 @@ Configure allowed redirect URLs in Supabase Auth for the local and Vercel previe
 
 - Verify the implemented inventory reservation and authoritative order totals in preview.
 - Online payment gateway integrations are disabled; no Paystack credentials or webhook setup is required.
-- Enable manual bank transfer only after a super administrator enters verified Wapgudys business account details in Admin → Commerce.
+- Migration 0006 preloads the business-supplied Moniepoint MFB account and enables manual bank transfer. A super administrator must independently verify the account details and account ownership before enabling customer transactions in a production environment.
 - Treat uploaded transfer proof as pending until authorised commerce staff independently confirm the funds have arrived in the business account.
 - Review audit events for privileged changes and payment verification.
 - Test customer/staff access with separate accounts before production cutover.
@@ -52,9 +52,9 @@ Configure allowed redirect URLs in Supabase Auth for the local and Vercel previe
 ## 6. Retail and payment configuration
 - Add products from Admin → Commerce.
 - Add courses, modules and lessons from Admin → Learning Hub. Assign an instructor using that instructor account's Supabase Auth user UUID. Student enrolment is staff-approved only; the approver must explicitly attest that course payment was verified or the course is free. Set a real price, currency, stock quantity and approved image URLs. Only publish products ready to sell.
-- Manual transfer is disabled until a super administrator saves and enables the verified business bank details in Admin → Commerce. Customers can then upload a JPG, PNG or PDF receipt (up to 5 MB); the payment remains pending until commerce staff review and verify it.
+- Manual bank transfer is the only supported payment method. Migration 0006 seeds the supplied account details: Moniepoint MFB · WAPGUDYS ENTERPRISE · 7040358980. Customers submit the bank transaction reference and a JPG, PNG or PDF receipt (up to 5 MB); the payment remains pending until commerce staff independently confirm receipt of funds. Verify the account details and ownership before production use.
 - The `payment-proofs` storage bucket is private. Customers can upload/read only their own receipt; authorised commerce staff can generate short-lived review links.
-- A paid order cannot be cancelled from the ordinary order-status control. Refunds must be handled through a separately verified provider process before the order record is changed.
+- A paid order cannot be cancelled from the ordinary order-status control. Refunds must be handled manually outside the website and documented by authorised staff before the order record is changed.
 - The checkout currently supports NGN product catalogues. Delivery fee is set to zero pending confirmed delivery zones and pricing; do not advertise delivery as free until those settings are approved.
 
 ## 7. Public form abuse protection and notifications
@@ -66,10 +66,10 @@ Configure allowed redirect URLs in Supabase Auth for the local and Vercel previe
 2. Create a product as commerce staff; verify draft products are not public and published products with stock appear in the shop.
 3. Attempt a checkout while signed out; confirm it requires sign-in.
 4. Attempt quantity greater than stock and duplicate product lines; confirm server validation rejects them.
-5. Confirm the customer checkout presents manual bank transfer only and no online gateway.
+5. Confirm the customer checkout presents manual bank transfer only and no online gateway; verify the supplied bank details.
 6. Submit a bank transfer proof; verify the customer cannot mark it paid and the order remains pending until staff review.
 7. Verify staff reject a proof and the order is cancelled with stock restored; approve a proof only after independent bank confirmation and verify the order is confirmed.
 8. Verify a customer cannot view another customer's order or payment receipt.
 9. Verify instructors cannot read or edit courses they are not assigned to.
 10. Test rate limits, email notifications, mobile layouts, keyboard navigation and reduced-motion settings.
-11. Confirm backups, monitoring, privacy/cookie disclosures, refund and delivery terms before production launch.
+11. Confirm backups, monitoring, privacy/cookie disclosures, manual refund and delivery terms, and the Moniepoint account ownership before production launch.
