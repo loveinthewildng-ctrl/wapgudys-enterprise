@@ -51,9 +51,7 @@ Status: initial customer-facing forms, API routes and staff inbox views committe
 - Added honeypot fields to reduce automated form spam. Server-side payload validation is performed with Zod.
 - Added staff inbox views for enquiries, wholesale quotations and digital-service records, with server-side role checks and Supabase RLS as the data boundary.
 - Wholesale remains enquiry-led: no public wholesale prices, stock promises or automatic order conversion.
-- Forms require the Supabase project URL/key and applied migration to persist submissions. No live end-to-end test has been performed; public endpoint rate limiting, email notifications, status-update actions and audit logging remain to be added before production use.
-
-## Milestone 05 — Integrated Learning Hub (implemented in rebuild branch)
+- Forms require the Supabase project URL/key and applied migration to persist submissions. No live end-to-end test has been performed; public endpoints now have database-backed throttling and optional Resend email notifications; staff status updates and full audit coverage still require further review.
 
 ## Milestone 05 — Integrated Learning Hub (implemented in rebuild branch)
 - Public Learning Hub now reads published course records from Supabase when configured; otherwise it clearly presents the six existing subject pathways as planned areas, not live courses.
@@ -63,8 +61,8 @@ Status: initial customer-facing forms, API routes and staff inbox views committe
 - Added protected enrolled-course room with lesson content/resources and a mark-complete interaction backed by an authenticated API route.
 - Added Learning Hub staff views for course records and recent enrolments.
 - Added migration `0002_learning_access_hardening.sql` to scope instructor course/module/lesson access to assigned courses, protect lesson access, restrict enrolment visibility and allow progress updates only for enrolled students.
-- Enrolment creation remains staff/payment-gated; no public or free enrolment bypass has been introduced. Online payments, course authoring CRUD, quizzes, certificates, instructor assignment UI, email notifications and end-to-end verification remain outstanding.
-- Apply `0001_integrated_platform.sql` then `0002_learning_access_hardening.sql` to a fresh preview Supabase project. Existing Supabase environments must be checked for migration state before applying.
+- Enrolment creation remains staff/payment-gated; no public or free enrolment bypass has been introduced. Course editing/update controls, quizzes, certificates, dedicated course payment integration and end-to-end verification remain outstanding.
+- Apply migrations `0001_integrated_platform.sql` through `0005_learning_admin_tools.sql` in numerical order to a fresh preview Supabase project. Existing Supabase environments must be checked for migration state before applying.
 - Supabase credentials, migration application, role bootstrap, sample course creation and live RLS tests remain pending. No production deployment or merge was performed.
 
 
