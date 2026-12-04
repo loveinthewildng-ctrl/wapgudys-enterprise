@@ -24,7 +24,7 @@ Status: frontend foundation committed; build verification pending.
 ## Validation status
 - Repository file existence and key configuration were verified through GitHub.
 - Production branch remains unchanged.
-- The first GitHub Actions attempt stopped at Node setup because the workflow expected a missing npm lockfile. The cache dependency was removed and a fresh validation run was queued; build status is not yet confirmed.
+- GitHub Actions now passes on the latest rebuild commit: TypeScript check and Next.js 16.5 production build both succeeded. Dependency audit returned no reported vulnerable packages after upgrading Next.js and Zod. The earlier workflow setup issue caused by a missing lockfile was corrected by removing the npm cache dependency.
 - No production deployment or live payment feature has been activated.
 
 ## Remaining Milestone 02 tasks
@@ -87,7 +87,7 @@ Status: code and operational checklist committed; live acceptance testing and pr
 - Production cutover checklist documents customer/staff tests, payment-provider tests, legal policy review, delivery/refund policy, backups, monitoring and accessibility/performance checks.
 - GitHub workflow is configured for TypeScript and Next.js build checks, but the latest Actions run has not yet been observed. No successful build or end-to-end test is claimed.
 - Supabase preview configuration, migration application, initial super-admin bootstrap, real product and course data, verified business bank account details, Paystack onboarding, verified email sender, delivery rates and privacy/refund policy approval are required before launch.
-- Production main remains unchanged; no merge or production deployment was made.
+- A draft pull request (#2) has been opened for review. GitHub reported the Vercel preview deployment was rate-limited and can be retried in 24 hours; no preview URL was generated. Production main remains unchanged; no merge or production deployment was made.
 
 ## Remaining launch gates
 1. Configure preview Supabase and apply migrations 0001–0005 in order.
