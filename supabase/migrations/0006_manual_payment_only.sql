@@ -17,4 +17,4 @@ values (
     'instructions', 'Enter the transaction reference shown by your banking app and upload your transfer receipt when submitting the order. Your order remains pending until Wapgudys staff independently confirm the funds have been received.'
   )
 )
-on conflict (key) do nothing;
+on conflict (key) do update set value = excluded.value;
