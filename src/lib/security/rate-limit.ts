@@ -1,7 +1,7 @@
 import {createHmac} from "node:crypto";
 import {createClient} from "@supabase/supabase-js";
 export async function allowPublicSubmission(request:Request,scope:string,maxHits:number,windowSeconds:number){
- const secret=process.env.RATE_LIMIT_SECRET,url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+ const secret=process.env.RATE_LIMIT_SECRET,url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.SUPABASE_SERVICE_ROLE_KEY;
  if(!secret||!url||!key)return false;
  const forwarded=request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
  const ip=forwarded||request.headers.get("x-real-ip")||"unknown";
