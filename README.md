@@ -3,7 +3,7 @@
 Integrated corporate and commercial website rebuild.
 
 ## Application stack
-- Next.js 15 / React 19 / TypeScript
+- Next.js 16.5 / React 19 / TypeScript
 - Tailwind CSS 4 and custom design tokens
 - Framer Motion for refined interaction work
 - Supabase planned for managed PostgreSQL, authentication and storage
