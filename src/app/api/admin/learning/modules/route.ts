@@ -1,0 +1,5 @@
+import {NextResponse} from "next/server";
+import {z} from "zod";
+import {getCurrentUserAndRoles} from "@/lib/auth/roles";
+const schema=z.object({courseId:z.string().uuid(),title:z.string().trim().min(2).max(180),description:z.string().max(2000).optional().default(""),sortOrder:z.number().int().min(0).max(500)});
+export async function POST(request:Request){const {supabase,user,roles}=await getCurrentUserAndRoles();if(!supabase||!user)return NextResponse.json({error:"Sign in required."},{status:401});if(!roles.some(r=>["super_admin","learning_admin","instructor"].includes(r)))return NextResponse.json({error:"Learning staff access required."},{status:403});const p=schema.safeParse(await request.json().catch(()=>null));if(!p.success)return NextResponse.json({error:"Check module details."},{status:400});const {data,error}=await supabase.rpc("create_course_module",{p_course_id:p.data.courseId,p_title:p.data.title,p_description:p.data.description,p_sort_order:p.data.sortOrder});if(error)return NextResponse.json({error:error.message},{status:403});return NextResponse.json({ok:true,id:data});}
