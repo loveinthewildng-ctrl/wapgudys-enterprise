@@ -13,7 +13,7 @@ export async function POST(request:Request){
  const verify=await fetch("https://api.paystack.co/transaction/verify/"+encodeURIComponent(reference),{headers:{Authorization:"Bearer "+secret},cache:"no-store"});
  const verified=await verify.json();const successful=event.event==="charge.success"&&verify.ok&&verified.status&&verified.data?.status==="success"&&verified.data?.reference===reference;
  const supabase=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
- const {error}=await supabase.rpc("finalise_paystack_payment",{p_reference:reference,p_event_id:String(event.data.id||reference),p_success:successful,p_payload:{event:event.event,verified_status:verified.data?.status||"unknown"}});
+ const {error}=await supabase.rpc("finalise_paystack_payment",{p_reference:reference,p_event_id:String(event.data.id||reference),p_success:successful,p_amount_kobo:Number(verified.data?.amount||0),p_currency:String(verified.data?.currency||""),p_payload:{event:event.event,verified_status:verified.data?.status||"unknown"}});
  if(error)return NextResponse.json({error:"Payment finalisation failed."},{status:500});
  return NextResponse.json({received:true});
 }
