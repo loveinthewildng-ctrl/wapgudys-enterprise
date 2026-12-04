@@ -27,3 +27,20 @@ See `docs/REBUILD_AUDIT.md` for the migration baseline and implementation rules.
 ## Integrated platform backend setup
 
 The rebuild branch includes a Supabase schema and authentication/admin foundation. Follow [`supabase/README.md`](supabase/README.md) to configure a dedicated preview project, apply the database migration and manually assign the first super-admin role. Keep all secret keys in local environment variables or Vercel project settings; never commit them. Account and admin features remain inactive until the project URL/key and database migration are configured.
+
+
+## Integrated platform modules
+The rebuild branch now includes the corporate website, public enquiry and wholesale quotation flows, account/auth foundation, Learning Hub course catalogue and staff authoring tools, student progress, retail catalogue, authenticated checkout, Paystack verification, manual bank transfer receipt review and commerce administration.
+
+### Preview setup
+- Follow [Supabase setup](supabase/README.md) and apply database migrations 0001–0005 in order.
+- Use [the implementation status](docs/IMPLEMENTATION_STATUS.md) and [production cutover checklist](docs/PRODUCTION_CUTOVER_CHECKLIST.md) as release gates.
+- Configure preview-only environment variables from .env.example. Do not copy production secrets into a preview project.
+- Production main remains unchanged until owner acceptance and a separately reviewed pull request.
+
+### Current release limitations
+- No live Supabase or Paystack credentials are included. Payment features are code-complete but inactive until configured and tested.
+- Course enrolment is staff-approved; course-specific payment processing, quizzes and certificates are not yet implemented.
+- Checkout supports NGN only. Delivery fee remains zero until actual delivery rates are configured.
+- Paid-order refunds require a separate provider refund process and are not exposed as a self-service feature.
+- Do not launch before completing the production cutover checklist.
