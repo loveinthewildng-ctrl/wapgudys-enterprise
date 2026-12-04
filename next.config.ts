@@ -9,7 +9,8 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "publicdomainpictures.net" },
       { protocol: "https", hostname: "itp1.itopfile.com" },
       { protocol: "https", hostname: "i.ibb.co" },
-      { protocol: "https", hostname: "ibb.co" }
+      { protocol: "https", hostname: "ibb.co" },
+      { protocol: "https", hostname: "**.supabase.co" }
     ]
   },
   async redirects() {
