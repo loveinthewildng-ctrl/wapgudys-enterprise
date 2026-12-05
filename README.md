@@ -1,24 +1,46 @@
 # Wapgudys Enterprise
 
-Independent official website for Wapgudys Enterprise. This repository is separate from the Alekz portfolio repository.
+Integrated corporate and commercial website rebuild.
 
-## Deploy on Vercel
+## Application stack
+- Next.js 16.5 / React 19 / TypeScript
+- Tailwind CSS 4 and custom design tokens
+- Framer Motion for refined interaction work
+- Supabase planned for managed PostgreSQL, authentication and storage
+- Vercel for preview and production deployment
 
-This is a static website served from the repository root.
+## Local development
+```bash
+npm install
+npm run dev
+```
 
-- Framework preset: Other
-- Build command: leave blank
-- Output directory: leave blank (or use the repository root if Vercel requests one)
-- Install command: leave blank
+## Environment configuration
+Copy `.env.example` to `.env.local` and supply the relevant values. Never commit secrets or payment credentials.
 
-Connect this repository to a dedicated Vercel project. New commits to the production branch will trigger deployments automatically.
+## Development status
+The Next.js corporate frontend is being developed on `rebuild/integrated-platform-2026-12-04`. The original static implementation remains preserved on `main` and will not be replaced until the new platform passes review and acceptance testing.
 
-The site uses Three.js from a public CDN for its animated hero sculpture and Google Fonts for typography.
+See `docs/REBUILD_AUDIT.md` for the migration baseline and implementation rules.
 
-## Local preview
 
-Open `index.html` in a browser, or run a local static server from the repository root.
+## Integrated platform backend setup
 
-## Business details
+The rebuild branch includes a Supabase schema and authentication/admin foundation. Follow [`supabase/README.md`](supabase/README.md) to configure a dedicated preview project, apply the database migration and manually assign the first super-admin role. Keep all secret keys in local environment variables or Vercel project settings; never commit them. Account and admin features remain inactive until the project URL/key and database migration are configured.
 
-Wapgudys Enterprise is a registered Nigerian business based in the Federal Capital Territory. CAC BN 9299776. Contact: wapgudys@gmail.com.
+
+## Integrated platform modules
+The rebuild branch now includes the corporate website, public enquiry and wholesale quotation flows, account/auth foundation, Learning Hub course catalogue and staff authoring tools, student progress, retail catalogue, authenticated manual bank transfer checkout, staff payment confirmation and commerce administration.
+
+### Preview setup
+- Follow [Supabase setup](supabase/README.md) and apply database migrations 0001–0006 in order.
+- Use [the implementation status](docs/IMPLEMENTATION_STATUS.md) and [production cutover checklist](docs/PRODUCTION_CUTOVER_CHECKLIST.md) as release gates.
+- Configure preview-only environment variables from .env.example. Do not copy production secrets into a preview project.
+- Production main remains unchanged until owner acceptance and a separately reviewed pull request.
+
+### Current release limitations
+- No live Supabase credentials or bank account details are included. Online payment gateways are disabled. Manual bank transfer is the only checkout method and remains unavailable to customers until verified Wapgudys bank details are entered by a super administrator.
+- Course enrolment is staff-approved; course-specific payment processing, quizzes and certificates are not yet implemented.
+- Checkout supports NGN only. Delivery fee remains zero until actual delivery rates are configured.
+- Paid-order refunds require a separate provider refund process and are not exposed as a self-service feature.
+- Do not launch before completing the production cutover checklist.
