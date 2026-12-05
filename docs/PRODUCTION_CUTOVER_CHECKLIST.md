@@ -7,12 +7,12 @@ This checklist is the final release gate for the rebuild branch. Code being pres
 - [ ] Add the preview Supabase URL and anon key to Vercel Preview environment variables.
 - [ ] Add the Supabase service-role key as a server-only Vercel secret. Never expose it with a NEXT_PUBLIC_ prefix.
 - [ ] Add a strong random RATE_LIMIT_SECRET. No online payment provider credentials are required or used.
-- [ ] Add NEXT_PUBLIC_SITE_URL for the preview deployment.
+- [ ] Add NEXT_PUBLIC_SITE_URL for the current preview deployment.
 - [ ] Configure a verified transactional email sender if email notifications are enabled.
 - [ ] Confirm Vercel project points to the rebuild branch for preview only; production remains on main.
 
 ## B. Database and roles
-- [ ] Apply migrations 0001–0005 in sequence to the preview database.
+- [ ] Apply migrations 0001–0006 in sequence to the preview database.
 - [ ] Create the first account and assign super_admin manually.
 - [ ] Test customer, commerce manager, learning admin, instructor and super-admin permissions with separate accounts.
 - [ ] Verify RLS prevents cross-customer access to orders, payments, enquiries, enrolments and receipts.
@@ -24,7 +24,7 @@ This checklist is the final release gate for the rebuild branch. Code being pres
 - [ ] Keep unpublished/unfinished products in draft.
 - [ ] Confirm supported sales currency and delivery coverage.
 - [ ] Configure actual delivery fees; checkout currently calculates zero delivery fee pending approved pricing.
-- [ ] Enter verified Wapgudys business bank name, account name, account number and instructions in Admin → Commerce, then enable manual bank transfer. The shop checkout remains unavailable until these details are saved.
+- [ ] Review the bank details seeded by migration 0006 in Admin → Commerce. Independently verify the Moniepoint account name and number against the business account before enabling production transactions.
 - [ ] Review public bank details and receipt upload on mobile.
 - [ ] Publish only genuine courses, lesson content, learning outcomes and assigned instructor profiles.
 
