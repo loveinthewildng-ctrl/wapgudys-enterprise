@@ -50,3 +50,12 @@ Last updated: 5 December 2026
 - Supplied details seeded by migration 0006: Moniepoint MFB; WAPGUDYS ENTERPRISE; 7040358980.
 - Customer receipts are evidence for review, not proof of payment. Staff must independently confirm the credit in the business account before approval.
 - Do not configure Paystack, Flutterwave or other online payment credentials. Do not enable Production checkout until all release gates are satisfied.
+
+
+## Catalogue migration — 5 December 2026
+- Migrated the existing digital service catalogue into the rebuild: Social Media Management; Website Design & Development; Digital Marketing & Paid Advertising; Branding & Graphic Design; and Content Creation & Copywriting.
+- Preserved the existing 15 package names, prices, billing periods, descriptions and deliverable lists. The service packages are displayed as enquiry-led starting scopes; advertising budgets and third-party costs remain excluded unless agreed in a quotation.
+- Migrated seven detailed Learning Hub course outlines: Artificial Intelligence Foundations; AI-Assisted Content Creation; Automated Digital Business Systems; Digital Marketing Essentials; Online Entrepreneurship; Faceless Content Creation; and Digital Brand Development.
+- Each course preview includes intended audience, learning outcomes, modules, a practical exercise, expected output and the previous catalogue's self-paced/guided indicative prices. These course prices remain indicative and are not an online payment offer.
+- Published-course records in Supabase continue to take precedence in the Learning Hub. Static catalogue previews are shown until actual course records are authored and published by a learning administrator.
+- No new database migration is required for this catalogue content. Courses still need to be entered into the integrated LMS admin workflow before enrolment, lessons and student progress can be tested end to end.
