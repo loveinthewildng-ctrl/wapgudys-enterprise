@@ -33,7 +33,7 @@ The rebuild branch includes a Supabase schema and authentication/admin foundatio
 The rebuild branch now includes the corporate website, public enquiry and wholesale quotation flows, account/auth foundation, Learning Hub course catalogue and staff authoring tools, student progress, retail catalogue, authenticated manual bank transfer checkout, staff payment confirmation and commerce administration.
 
 ### Preview setup
-- Follow [Supabase setup](supabase/README.md) and apply database migrations 0001–0005 in order.
+- Follow [Supabase setup](supabase/README.md) and apply database migrations 0001–0006 in order.
 - Use [the implementation status](docs/IMPLEMENTATION_STATUS.md) and [production cutover checklist](docs/PRODUCTION_CUTOVER_CHECKLIST.md) as release gates.
 - Configure preview-only environment variables from .env.example. Do not copy production secrets into a preview project.
 - Production main remains unchanged until owner acceptance and a separately reviewed pull request.
