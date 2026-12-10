@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Check, MapPin, Phone, Mail, MessageCircle, Zap } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, MapPin, Phone, Mail, MessageCircle, Zap } from "lucide-react";
 import { TobyContactForm } from "@/components/toby-contact-form";
 export const metadata: Metadata = {
   title: "Toby’s Electrical Engineering Concept",
