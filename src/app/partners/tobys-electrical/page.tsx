@@ -7,11 +7,11 @@ export const metadata: Metadata = {
   description: "Electrical installation, wiring, maintenance, inspection, lighting, emergency electrical services, inverter and AC installation in Lagos, Nigeria."
 };
 const services = [
-  { title: "Electrical Installation & Wiring", detail: "Electrical installation and wiring services for residential and commercial requirements." },
-  { title: "Electrical Maintenance & Inspection", detail: "Maintenance and inspection services to support safe, reliable electrical systems." },
-  { title: "Lighting Installation & Solutions", detail: "Lighting installation and solutions for functional and considered spaces." },
-  { title: "Emergency Electrical Services", detail: "Electrical service support for urgent issues and unexpected faults." },
-  { title: "Inverter & AC Installation", detail: "Installation services for inverter systems and air-conditioning units." }
+  { title: "Electrical Installation & Wiring", detail: "Electrical installation and wiring services for residential and commercial requirements.", image: "service-installation", imageAlt: "Electrician working on a residential electrical distribution panel" },
+  { title: "Electrical Maintenance & Inspection", detail: "Maintenance and inspection services to support safe, reliable electrical systems.", image: "service-maintenance", imageAlt: "Electrician testing an electrical distribution board during inspection" },
+  { title: "Lighting Installation & Solutions", detail: "Lighting installation and solutions for functional and considered spaces.", image: "service-lighting", imageAlt: "Modern living room with layered LED ceiling lighting and chandelier" },
+  { title: "Emergency Electrical Services", detail: "Electrical service support for urgent issues and unexpected faults.", image: "service-emergency", imageAlt: "Technician connecting a standby generator to a building electrical panel" },
+  { title: "Inverter & AC Installation", detail: "Installation services for inverter systems and air-conditioning units.", image: "service-inverter", imageAlt: "Wall-mounted air conditioner and inverter power equipment" }
 ];
 const phones = ["+234 708 583 5720","+234 915 915 0293"];
 export default function TobysElectricalPage() {
@@ -25,7 +25,7 @@ export default function TobysElectricalPage() {
     </div></section>
     <section className="section-pad toby-services"><div className="shell">
       <div className="toby-section-intro"><div><span className="eyebrow">What they do</span><h2>Electrical work.<br/><em>Handled with care.</em></h2></div><p>From installations and lighting to maintenance and inverter systems, Toby’s Electrical offers practical electrical services for customers in Lagos.</p></div>
-      <div className="toby-service-grid">{services.map((service,index)=><article key={service.title}><span className="toby-service-number">0{index+1}</span><div className="toby-service-icon"><Zap size={18}/></div><h3>{service.title}</h3><p>{service.detail}</p></article>)}</div>
+      <div className="toby-service-grid">{services.map((service,index)=><article key={service.title} className="toby-service-card"><div className={`toby-service-photo ${service.image}`} role="img" aria-label={service.imageAlt}><span className="toby-service-number">0{index+1}</span></div><div className="toby-service-card-copy"><div className="toby-service-icon"><Zap size={18}/></div><h3>{service.title}</h3><p>{service.detail}</p><a href="#toby-enquiry">Enquire about this service <ArrowUpRight size={14}/></a></div></article>)}</div>
     </div></section>
     <section className="section-pad toby-contact-section" id="toby-enquiry"><div className="shell toby-contact-grid">
       <div className="toby-contact-copy"><span className="eyebrow">Get in touch</span><h2>Let’s discuss<br/><em>your electrical needs.</em></h2><p>Call directly for enquiries, or prepare an email with the form. Include the type of work and your location so the team can understand your request.</p>
