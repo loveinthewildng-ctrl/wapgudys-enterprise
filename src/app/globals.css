@@ -81,3 +81,50 @@
 .course-price-preview{margin-top:14px;color:#d4c29e!important;font-size:10px!important;line-height:1.6!important}.track-grid .text-link{display:inline-flex;margin-top:14px;color:var(--gold-light);font-size:11px}.planned-course-cover{position:relative;height:390px;margin-top:-25px;overflow:hidden;border:1px solid var(--line)}.planned-course-cover img{object-fit:cover}.planned-course-audience{margin-top:35px;padding-top:22px;border-top:1px solid var(--line)}.planned-course-audience p{margin-top:12px;color:#a7ac9f;font-size:13px;line-height:1.8}.planned-course-modules{margin-top:65px}.planned-course-modules>h2,.planned-course-exercise h2{font-size:clamp(27px,3vw,38px);margin:14px 0 25px}.planned-course-exercise{display:grid;grid-template-columns:1.1fr .9fr;gap:8%;align-items:center;margin-top:65px;padding:35px;background:#1b2019;border:1px solid var(--line)}.planned-course-exercise p{font-size:13px;line-height:1.8;color:#a7ac9f}.planned-course-exercise>div>small{display:block;margin-top:24px;color:var(--gold);font-size:9px;letter-spacing:.13em}.planned-course-exercise>div>strong{display:block;margin-top:8px;font-size:15px;line-height:1.6;font-weight:500}.planned-course-sheet{min-height:230px;padding:25px;display:flex;flex-direction:column;justify-content:space-between;background:#eee9dd;color:#25271f}.planned-course-sheet>span,.planned-course-sheet>small{font-size:9px;letter-spacing:.15em;color:#89734f}.planned-course-sheet>strong{font-size:26px;line-height:1.15;font-weight:500}.planned-course-sheet p{color:#66695f;font-size:11px;line-height:1.6}.planned-course-pricing{margin-top:70px}.planned-course-pricing .section-heading{max-width:700px}.planned-course-pricing .section-heading p{color:#a7ac9f;font-size:13px;line-height:1.8}.course-cta{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-top:60px;padding:30px 0;border-top:1px solid var(--line)}.course-cta h2{font-size:28px;margin:12px 0}.course-cta p{color:#a7ac9f;font-size:12px;line-height:1.7}
 @media(max-width:760px){.planned-course-cover{height:240px;margin-top:-12px}.planned-course-exercise{grid-template-columns:1fr;padding:22px}.course-cta{align-items:flex-start;flex-direction:column}.track-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.track-grid{grid-template-columns:1fr}.planned-course-cover{height:205px}}
+
+/* Toby's Electrical partner profile */
+.partner-list>div.partner-featured{border-color:rgba(201,170,120,.45);background:rgba(201,170,120,.045)}
+.partner-featured .text-link{display:inline-flex;align-items:center;gap:8px;margin-top:13px;color:var(--gold-light);font-size:11px}
+.toby-hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 40%,rgba(201,170,120,.17),transparent 34%),linear-gradient(115deg,#10130f 5%,#1c241d 62%,#11130f);min-height:640px}
+.toby-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,15,12,.15),transparent 70%),repeating-linear-gradient(135deg,transparent 0 72px,rgba(255,255,255,.018) 73px 74px);pointer-events:none}
+.toby-hero-inner{position:relative;z-index:1;padding:34px 0 28px;min-height:640px;display:flex;flex-direction:column}
+.toby-back{display:inline-flex;align-items:center;gap:9px;color:#b8bbae;font-size:11px;margin-bottom:62px;width:max-content}
+.toby-back:hover{color:var(--gold-light)}
+.toby-hero-copy{max-width:780px}
+.toby-mark{display:grid;place-items:center;width:58px;height:58px;border:1px solid rgba(201,170,120,.55);border-radius:50%;color:var(--gold);margin-bottom:22px}
+.toby-overline{margin:0 0 8px;color:var(--gold);font-size:13px;letter-spacing:.3em;text-transform:uppercase}
+.toby-hero h1{font-size:clamp(54px,8vw,100px);margin:0;line-height:.98}
+.toby-hero h1 em{color:var(--gold-light)}
+.toby-lead{max-width:510px;color:#c1c5b9;font-size:16px;line-height:1.8;margin:26px 0 30px}
+.toby-hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.toby-hero-foot{margin-top:auto;padding-top:50px;border-top:1px solid rgba(255,255,255,.13);display:flex;justify-content:space-between;gap:20px;color:#a8ad9f;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.toby-section-intro{display:grid;grid-template-columns:1fr .8fr;gap:8%;align-items:end;margin-bottom:55px}
+.toby-section-intro h2,.toby-contact-copy h2{font-size:clamp(38px,5vw,62px);line-height:1.04;margin-top:20px}
+.toby-section-intro>p,.toby-contact-copy>p{font-size:13px;line-height:1.9;color:#a9ada1;max-width:480px;margin:0}
+.toby-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.toby-service-grid article{min-height:245px;padding:26px;background:#1b2019;border:1px solid var(--line);position:relative}
+.toby-service-number{position:absolute;right:22px;top:22px;color:#7e8577;font-size:10px;letter-spacing:.14em}
+.toby-service-icon{width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(201,170,120,.4);color:var(--gold);margin-bottom:28px}
+.toby-service-grid h3{font-size:19px;font-weight:500;line-height:1.25;max-width:260px}
+.toby-service-grid p{font-size:11px;line-height:1.8;color:#9fa597;margin:13px 0 0}
+.toby-contact-section{background:#151912}
+.toby-contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:9%;align-items:start}
+.toby-contact-copy h2{margin:20px 0}
+.toby-contact-methods{display:grid;gap:22px;margin-top:42px}
+.toby-contact-methods>div{display:flex;align-items:flex-start;gap:15px;color:var(--gold);padding-top:18px;border-top:1px solid var(--line)}
+.toby-contact-methods span{display:grid;gap:6px;color:var(--paper);font-size:13px}
+.toby-contact-methods small{color:#8f9688;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+.toby-contact-methods a:hover{color:var(--gold-light)}
+.toby-contact-methods strong{font-size:12px;font-weight:500;line-height:1.7}
+.toby-form-panel{background:#1c211a;border:1px solid var(--line);padding:clamp(22px,4vw,38px)}
+.toby-form-panel h3{font-size:30px;margin:16px 0 8px}
+.toby-form-panel>p{font-size:12px;line-height:1.7;color:#a9ada1;margin:0}
+.toby-form-panel .contact-form{margin-top:25px;max-width:none}
+.toby-form-note{font-size:10px!important;color:#8f9688!important;line-height:1.7}
+.toby-bottom-cta{padding:45px 0;background:#e9e5da;color:#191b16}
+.toby-bottom-cta>.shell{display:flex;align-items:center;justify-content:space-between;gap:25px}
+.toby-bottom-cta .eyebrow{color:#826b48}
+.toby-bottom-cta h2{font-size:clamp(25px,3vw,38px);margin-top:12px}
+.toby-bottom-cta .button-gold{background:#b88d50;border-color:#b88d50}
+@media(max-width:760px){.toby-hero,.toby-hero-inner{min-height:590px}.toby-hero-inner{padding:25px 0}.toby-back{margin-bottom:48px}.toby-hero h1{font-size:clamp(48px,12vw,70px)}.toby-lead{font-size:14px}.toby-hero-foot{font-size:8px;letter-spacing:.1em}.toby-section-intro,.toby-contact-grid{grid-template-columns:1fr;gap:30px}.toby-service-grid{grid-template-columns:1fr 1fr}.toby-service-grid article{min-height:220px;padding:20px}.toby-service-grid h3{font-size:17px}.toby-contact-methods{margin-top:30px}.toby-bottom-cta>.shell{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.toby-service-grid{grid-template-columns:1fr}.toby-service-grid article{min-height:0}.toby-hero-actions{align-items:stretch;flex-direction:column}.toby-hero-actions .button{width:100%}}
